@@ -100,7 +100,7 @@ struct NoticeCenterView: View {
                 }
             }
             Text(client.hasSession()
-                 ? "\(client.account ?? "") · \(NoticeFormat.fetchAge(millis: client.lastFetchAt))"
+                 ? "\(client.account ?? "") · \(NoticeFormat.fetchAge(millis : client.lastFetchAt))"
                  : "登录后汇总作业、签到与课程公告")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -231,7 +231,7 @@ struct NoticeCenterView: View {
         let done = doneKeys.contains(task.key)
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                chip(task.kind.label, color: task.kind == .exam ? .purple : .orange)
+                chip(task.kind.label, color : task.kind == .exam ? .purple : .orange)
                 if !task.courseName.isEmpty {
                     chip(NoticeFormat.shortCourse(task.courseName), color: .teal)
                 }
@@ -283,7 +283,7 @@ struct NoticeCenterView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 chip(changeKindLabel(change.kind),
-                     color: change.kind == .move ? .indigo : .gray)
+                     color : change.kind == .move ? .indigo : .gray)
                 if !change.courseName.isEmpty {
                     chip(NoticeFormat.shortCourse(change.courseName), color: .teal)
                 }
@@ -491,5 +491,3 @@ struct NoticeCenterView: View {
         }
     }
 }
-SWIFT
-wc -l ~/workspace/yuyu-ios/YuYu/NoticeCenterView.swift
