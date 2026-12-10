@@ -29,7 +29,7 @@ struct ParsedParcel: Equatable {
         self.trackingNo = trackingNo
         self.trackingTail = trackingTail
         self.carrier = carrier
-        self.status = status?? (pickupCode!= nil?.pendingPickup:.inTransit)
+        self.status = status ?? (pickupCode!= nil?.pendingPickup:.inTransit)
         self.latestTrace = latestTrace
     }
 
@@ -130,7 +130,7 @@ enum ParcelParser {
     /// 杜绝聊天、验证码或账单误触发）。解析不出返回 nil。
     static func parse(text: String, title: String? = nil) -> ParsedParcel? {
         let rawBody = text.trimmingCharacters(in:.whitespacesAndNewlines)
-        let rawTitle = title?.trimmingCharacters(in:.whitespacesAndNewlines)?? ""
+        let rawTitle = title?.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
         guard!rawBody.isEmpty ||!rawTitle.isEmpty else { return nil}
 
         let combined = (!rawTitle.isEmpty &&!rawBody.hasPrefix(rawTitle))
@@ -202,7 +202,7 @@ enum ParcelParser {
         }
 
         let status = resolveStatus(text: combined, pickupCode: pickupCode)
-        let finalStation = station?? inferFallbackStation(combined: combined, carrier: carrier, pickupCode: pickupCode)
+        let finalStation = station ?? inferFallbackStation(combined: combined, carrier: carrier, pickupCode: pickupCode)
 
         return ParsedParcel(
             pickupCode: pickupCode,
