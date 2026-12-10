@@ -277,8 +277,7 @@ final class UpdateCheckStore: ObservableObject {
             // 失败也记频控时间，避免断网时每次冷启动都打 GitHub
             defaults.set(Date().timeIntervalSince1970, forKey: Self.lastCheckAtKey)
             if manual {
-                hint = (error as? LocalizedError)?.errorDescription
-                    ?? "检查更新失败，请检查网络后重试"
+                hint = (error as? LocalizedError)?.errorDescription ?? "检查更新失败，请检查网络后重试"
             }
         }
     }
