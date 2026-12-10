@@ -455,7 +455,7 @@ refreshMinutes: 5
 return YuYuWidgetStatus(
 kind:.countdown, tone:.next, label: "下一节课",
 title: next.name, titleShort: next.nameShort,
-bigNumber: minutes > 99? "99+": "\(minutes)",
+bigNumber: minutes > 99 ? "99+" : "\(minutes)",
 unit: "分钟后",
 place : next.place.isEmpty ? nil : next.place,
 cardLabel: "预计 \(next.startText) 上课",
@@ -484,9 +484,9 @@ today: Date, vacation: Bool, calendar: Calendar
 ) -> YuYuWidgetStatus {
 YuYuWidgetStatus(
 kind : vacation ? .vacation : .noToday, tone : .idle,
-label: vacation? "假期中": "今天无课",
-title: vacation? "假期中": "今天没有课程",
-restText: vacation && nextCourses.isEmpty? "下学期见": "好好休息一下吧",
+label: vacation ? "假期中" : "今天无课",
+title: vacation ? "假期中" : "今天没有课程",
+restText: vacation && nextCourses.isEmpty ? "下学期见" : "好好休息一下吧",
 refreshMinutes: 30,
 nextText: nextInfoText(
 today: today, nextDay: nextDay,
