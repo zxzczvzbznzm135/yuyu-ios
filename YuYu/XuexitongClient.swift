@@ -31,7 +31,7 @@ var timeText: String = ""
 /// 毫秒时间戳（Asia/Shanghai 解析，失败为 0）。
 var timeMillis: Int64 = 0
 var serverUnread: Bool = true
-var category: NoticeCategory =.other
+var category: NoticeCategory = .other
 var deadline: String? = nil
 /// 学习通附件：作业/考试标题，或云盘文件名。
 var attachmentName: String = ""
@@ -137,7 +137,7 @@ static func extractDeadline(title: String, content: String) -> String? {
 let text = "\(title)\n\(content)"
 for pattern in deadlinePatterns {
 let raw = firstMatch(pattern, in: text)?.group(1)?
-.trimmingCharacters(in:.whitespaces)?? ""
+.trimmingCharacters(in:.whitespaces) ?? ""
 let cleaned = raw.trimmingCharacters(in: CharacterSet(charactersIn: " ：:，,。；;"))
 if!cleaned.isEmpty { return String(cleaned.prefix(28))}
 }
@@ -173,7 +173,7 @@ let shortFormats: [(String, String)] = [
 for (candidate, format) in shortFormats {
 if var date = date(from: candidate, format: format) {
 if date > now.addingTimeInterval(30 * 86_400) {
-date = calendar.date(byAdding:.year, value: -1, to: date)?? date
+date = calendar.date(byAdding:.year, value: -1, to: date) ?? date
 }
 return Int64(date.timeIntervalSince1970 * 1000)
 }
@@ -300,9 +300,9 @@ return!candidate.trimmingCharacters(in:.whitespaces).isEmpty && haystack.contain
 if let best = courseNames.filter(hit).max(by: { $0.count < $1.count}) { return best}
 // 教务课名常带方向/班级后缀（如「软件工程（卓越班）」），通知里只写主干名。
 let stems = courseNames.map {
-String($0.split(separator: "（").first?? "").split(separator: "(").first.map(String.init)?? $0
+String($0.split(separator: "（").first ?? "").split(separator: "(").first.map(String.init) ?? $0
 }.map { $0.trimmingCharacters(in:.whitespaces)}.filter { $0.count >= 3}
-return stems.filter(hit).max(by: { $0.count < $1.count})?? ""
+return stems.filter(hit).max(by: { $0.count < $1.count}) ?? ""
 }
 
 // MARK: 小工具
@@ -1136,8 +1136,7 @@ final class XuexitongClient: ObservableObject {
         let timeText = text(item, "completeTime")
         let id = ["idCode", "uuid", "id", "noticeId", "noticeid", "notice_id", "noticeID"]
             .map { text(item, $0) }
-            .first { !$0.isEmpty }
-            ?? hashOf("\(title)|\(timeText)|\(sender)")
+            .first { !$0.isEmpty } ?? hashOf("\(title)|\(timeText)|\(sender)")
         let attachment = parseAttachment(text(item, "attachment"))
         return NoticeItem(
             id: id, title: title, content: content, sender: sender,
