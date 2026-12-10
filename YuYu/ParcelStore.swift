@@ -50,7 +50,7 @@ enum ParcelMerger {
             upsert(into: &working, record, aliases: aliases, manualPickups: manualPickups)
         }
         return working.sorted {
-            $0.updatedAt!= $1.updatedAt? $0.updatedAt > $1.updatedAt: $0.id < $1.id
+            $0.updatedAt != $1.updatedAt ? $0.updatedAt > $1.updatedAt : $0.id < $1.id
         }
     }
 
@@ -68,7 +68,7 @@ enum ParcelMerger {
         }
         let merged = upsert(into: &working, incoming, aliases: aliases, manualPickups: manualPickups)
         let sorted = working.sorted {
-            $0.updatedAt!= $1.updatedAt? $0.updatedAt > $1.updatedAt: $0.id < $1.id
+            $0.updatedAt != $1.updatedAt ? $0.updatedAt > $1.updatedAt : $0.id < $1.id
         }
         return (sorted, merged)
     }
@@ -89,7 +89,7 @@ enum ParcelMerger {
             working.append(incoming)
             return incoming
         }
-        let existingHadTracking = working[matchIdx].trackingNo!= nil
+        let existingHadTracking = working[matchIdx].trackingNo != nil
         var currentIdx = matchIdx
         var fused = applyManualMarks(
             fuse(existing: working[currentIdx], incoming: incoming, aliases: aliases),
@@ -99,8 +99,8 @@ enum ParcelMerger {
         working[currentIdx] = fused
 
         // 占位记录刚升级出完整运单号时，再吸收同尾号的驿站通知/短信记录（二级匹配）
-        if!existingHadTracking, fused.trackingNo!= nil {
-            let others = working.enumerated().filter { $0.offset!= currentIdx}
+        if !existingHadTracking, fused.trackingNo != nil {
+            let others = working.enumerated().filter { $0.offset != currentIdx}
             if let tier2Pos = findTier2MatchIndex(
                 candidates: others.map(\.element), incoming: fused, aliases: aliases
             ) {
@@ -129,7 +129,7 @@ enum ParcelMerger {
         !orderId.isEmpty {
             return orderId
         }
-        return isDeterministicPlatformOrderId(record.id)? record.id: nil
+        return isDeterministicPlatformOrderId(record.id) ? record.id : nil
     }
 
     /// 京东纯数字订单号（jd_order_<数字> -> <数字>），用于订单号充当运单号时去重。
@@ -186,7 +186,7 @@ enum ParcelMerger {
         let incomingStationNorm = ParcelNormalizer.normalizeStation(station, aliases: aliases) {
             return candidates.firstIndex { candidate in
                 candidate.trackingNo == nil
-                &&!hasConflictingTail(candidate.trackingTail, incoming.trackingTail)
+                && !hasConflictingTail(candidate.trackingTail, incoming.trackingTail)
                 && candidate.pickupCode == pickupCode
                 && ParcelNormalizer.normalizeStation(candidate.station, aliases: aliases) == incomingStationNorm
                 && abs(incoming.updatedAt.timeIntervalSince(candidate.updatedAt)) <= tier3Window
@@ -207,28 +207,28 @@ enum ParcelMerger {
 
         for (index, candidate) in candidates.enumerated() {
             // 双方都有完整运单号且一级未命中 → 不同运单，绝不跨单合并
-            if candidate.trackingNo!= nil, incoming.trackingNo!= nil { continue}
+            if candidate.trackingNo != nil, incoming.trackingNo != nil { continue}
             // 双方都无完整运单号 → 交由三级匹配
             if candidate.trackingNo == nil, incoming.trackingNo == nil { continue}
             guard candidate.trackingTail == incomingTail else { continue}
             let timeDiff = abs(incoming.updatedAt.timeIntervalSince(candidate.updatedAt))
             guard timeDiff <= tier2Window else { continue}
             // 快递公司明确冲突时不合并
-            if let a = candidate.carrier, let b = incoming.carrier, a!= b { continue}
+            if let a = candidate.carrier, let b = incoming.carrier, a != b { continue}
             // 双方驿站与取件码都明确不同时不合并
-            if let a = candidate.pickupCode, let b = incoming.pickupCode, a!= b {
+            if let a = candidate.pickupCode, let b = incoming.pickupCode, a != b {
                 let candStation = ParcelNormalizer.normalizeStation(candidate.station, aliases: aliases)
                 let incStation = ParcelNormalizer.normalizeStation(incoming.station, aliases: aliases)
-                if let candStation, let incStation, candStation!= incStation { continue}
+                if let candStation, let incStation, candStation != incStation { continue}
             }
             // 仅融合活跃包裹；已取件的仅当重放相同取件码时吸附防重复
-            let candidateActive = candidate.status!= .pickedUp &&!candidate.manualPickedUp
-            let samePickupReplay = candidate.pickupCode!= nil && candidate.pickupCode == incoming.pickupCode
+            let candidateActive = candidate.status != .pickedUp && !candidate.manualPickedUp
+            let samePickupReplay = candidate.pickupCode != nil && candidate.pickupCode == incoming.pickupCode
             guard candidateActive || samePickupReplay else { continue}
 
-            let carrierMatched = candidate.carrier!= nil && candidate.carrier == incoming.carrier
+            let carrierMatched = candidate.carrier != nil && candidate.carrier == incoming.carrier
             let isBetter = bestIndex == nil
-            || (carrierMatched &&!bestCarrierMatch)
+            || (carrierMatched && !bestCarrierMatch)
             || (carrierMatched == bestCarrierMatch && timeDiff < bestTimeDiff)
             if isBetter {
                 bestIndex = index
@@ -274,9 +274,9 @@ enum ParcelMerger {
         func progressKey(_ record: ParcelRecord) -> Int {
             record.status.stage * 100
             + (record.deliveryStage?.rank ?? -1) * 10
-            + (record.trackingNo!= nil? 1: 0)
+            + (record.trackingNo != nil ? 1 : 0)
         }
-        let preferIncoming = progressKey(incoming)!= progressKey(existing)
+        let preferIncoming = progressKey(incoming) != progressKey(existing)
         ? progressKey(incoming) > progressKey(existing)
         : incoming.updatedAt >= existing.updatedAt
         let newerFirst = incoming.updatedAt >= existing.updatedAt
@@ -287,8 +287,8 @@ enum ParcelMerger {
         if mergedManualPickedUp {
             mergedStatus = .pickedUp
         } else {
-            let maxStatus = incoming.status.stage >= existing.status.stage? incoming.status: existing.status
-            mergedStatus = (maxStatus == .inTransit && mergedPickupCode!= nil)?.pendingPickup: maxStatus
+            let maxStatus = incoming.status.stage >= existing.status.stage ? incoming.status : existing.status
+            mergedStatus = (maxStatus == .inTransit && mergedPickupCode != nil) ? .pendingPickup : maxStatus
         }
 
         return ParcelRecord(
@@ -298,7 +298,7 @@ enum ParcelMerger {
             pickupCode: mergedPickupCode,
             station: mergedStation,
             title: mergedTitle,
-            carrier: preferIncoming? (incoming.carrier ?? existing.carrier)
+            carrier : preferIncoming ? (incoming.carrier ?? existing.carrier)
             : (existing.carrier ?? incoming.carrier),
             status: mergedStatus,
             sources: existing.sources.union(incoming.sources),
@@ -306,7 +306,7 @@ enum ParcelMerger {
                 existing: existing.latestTrace, incoming: incoming.latestTrace,
                 preferIncoming: preferIncoming
             ),
-            etaText: preferIncoming? (incoming.etaText ?? existing.etaText)
+            etaText : preferIncoming ? (incoming.etaText ?? existing.etaText)
             : (existing.etaText ?? incoming.etaText),
             updatedAt: max(existing.updatedAt, incoming.updatedAt),
             manualPickedUp: mergedManualPickedUp,
@@ -316,7 +316,7 @@ enum ParcelMerger {
                 existing: existing.deliveryStage, incoming: incoming.deliveryStage,
                 mergedStatus: mergedStatus
             ),
-            imageURL: newerFirst? (incoming.imageURL ?? existing.imageURL)
+            imageURL : newerFirst ? (incoming.imageURL ?? existing.imageURL)
             : (existing.imageURL ?? incoming.imageURL),
             platformOrderId: mergedPlatformOrderId
         )
@@ -343,15 +343,15 @@ enum ParcelMerger {
         incoming: String?,
         preferIncoming: Bool
     ) -> String? {
-        let cleanExisting = existing.flatMap { isAddressHintLine($0)? nil: $0}
-        let cleanIncoming = incoming.flatMap { isAddressHintLine($0)? nil: $0}
+        let cleanExisting = existing.flatMap { isAddressHintLine($0) ? nil : $0}
+        let cleanIncoming = incoming.flatMap { isAddressHintLine($0) ? nil : $0}
         guard let cleanExisting else { return cleanIncoming}
         guard let cleanIncoming else { return cleanExisting}
         let existingLow = genericTraceLabels.contains(cleanExisting.trimmingCharacters(in:.whitespaces))
         let incomingLow = genericTraceLabels.contains(cleanIncoming.trimmingCharacters(in:.whitespaces))
-        if existingLow,!incomingLow { return cleanIncoming}
-        if!existingLow, incomingLow { return cleanExisting}
-        return preferIncoming? cleanIncoming: cleanExisting
+        if existingLow, !incomingLow { return cleanIncoming}
+        if !existingLow, incomingLow { return cleanExisting}
+        return preferIncoming ? cleanIncoming : cleanExisting
     }
 
     private static func selectMergedDeliveryStage(
@@ -363,15 +363,15 @@ enum ParcelMerger {
         if mergedStatus == .pendingPickup { return.arrivedStation}
         guard let existing else { return incoming}
         guard let incoming else { return existing}
-        return incoming.rank >= existing.rank? incoming: existing
+        return incoming.rank >= existing.rank ? incoming : existing
     }
 
     private static func selectPreferredTitle(
         existing: ParcelRecord,
         incoming: ParcelRecord
     ) -> (String?, ParcelSource?) {
-        let left = existing.title.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
-        let right = incoming.title.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
+        let left = existing.title.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
+        let right = incoming.title.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
         if left == nil, right == nil { return (nil, nil)}
         let leftSource = existing.titleSource ?? inferTitleSource(existing.sources)
         let rightSource = incoming.titleSource ?? inferTitleSource(incoming.sources)
@@ -381,7 +381,7 @@ enum ParcelMerger {
         let rightRank = titleRank(title: right, source: rightSource, carrier: incoming.carrier, station: incoming.station)
         if rightRank > leftRank { return (right, rightSource)}
         if leftRank > rightRank { return (left, leftSource)}
-        return incoming.updatedAt >= existing.updatedAt? (right, rightSource): (left, leftSource)
+        return incoming.updatedAt >= existing.updatedAt ? (right, rightSource) : (left, leftSource)
     }
 
     private static func titleRank(
@@ -393,10 +393,10 @@ enum ParcelMerger {
         if source == .manual { return 3}
         let compact = title.trimmingCharacters(in:.whitespaces)
         let isGeneric = genericTitles.contains(compact)
-        || (carrier!= nil && compact.caseInsensitiveCompare(carrier!) == .orderedSame)
-        || (station!= nil && compact.caseInsensitiveCompare(station!) == .orderedSame)
-        if let source, ecommerceSources.contains(source) { return isGeneric? 1: 2}
-        return isGeneric? 0: 1
+        || (carrier != nil && compact.caseInsensitiveCompare(carrier!) == .orderedSame)
+        || (station != nil && compact.caseInsensitiveCompare(station!) == .orderedSame)
+        if let source, ecommerceSources.contains(source) { return isGeneric ? 1 : 2}
+        return isGeneric ? 0 : 1
     }
 
     private static func selectPreferredStationField(
@@ -407,8 +407,8 @@ enum ParcelMerger {
         incomingSource: ParcelSource?,
         incomingUpdatedAt: Date
     ) -> (String?, ParcelSource?) {
-        let left = existingValue.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
-        let right = incomingValue.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
+        let left = existingValue.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
+        let right = incomingValue.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
         if left == nil, right == nil { return (nil, nil)}
         guard let left else { return (right, incomingSource)}
         guard let right else { return (left, existingSource)}
@@ -416,7 +416,7 @@ enum ParcelMerger {
         let rightRank = pickupSourceRank(incomingSource)
         if rightRank > leftRank { return (right, incomingSource)}
         if leftRank > rightRank { return (left, existingSource)}
-        return incomingUpdatedAt >= existingUpdatedAt? (right, incomingSource): (left, existingSource)
+        return incomingUpdatedAt >= existingUpdatedAt ? (right, incomingSource) : (left, existingSource)
     }
 
     private static func selectPreferredStation(
@@ -424,8 +424,8 @@ enum ParcelMerger {
         incoming: ParcelRecord,
         aliases: [String: String]
     ) -> (String?, ParcelSource?) {
-        let left = existing.station.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
-        let right = incoming.station.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
+        let left = existing.station.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
+        let right = incoming.station.flatMap { $0.trimmingCharacters(in : .whitespaces).isEmpty ? nil : $0}
         if left == nil, right == nil { return (nil, nil)}
         guard let left else { return (resolveAliasDisplay(right!, aliases: aliases), incoming.pickupSource)}
         guard let right else { return (resolveAliasDisplay(left, aliases: aliases), existing.pickupSource)}
@@ -455,7 +455,7 @@ enum ParcelMerger {
 
     private static func pickupSourceRank(_ source: ParcelSource?) -> Int {
         guard let source else { return 0}
-        return stationSources.contains(source)? 2: 1
+        return stationSources.contains(source) ? 2 : 1
     }
 
     private static func inferTitleSource(_ sources: Set<ParcelSource>) -> ParcelSource? {
@@ -485,27 +485,27 @@ enum ParcelMerger {
         normalized.pickupCode = ParcelNormalizer.normalizePickupCode(record.pickupCode)
         normalized.station = record.station
         .map { $0.trimmingCharacters(in:.whitespaces)}
-        .flatMap { $0.isEmpty? nil: resolveAliasDisplay($0, aliases: aliases)}
+        .flatMap { $0.isEmpty ? nil : resolveAliasDisplay($0, aliases : aliases)}
         normalized.title = record.title
         .map { $0.trimmingCharacters(in:.whitespaces)}
-        .flatMap { $0.isEmpty? nil: $0}
+        .flatMap { $0.isEmpty ? nil : $0}
         normalized.carrier = ParcelNormalizer.normalizeCarrier(record.carrier)
         normalized.latestTrace = record.latestTrace
         .map { $0.trimmingCharacters(in:.whitespaces)}
-        .flatMap { $0.isEmpty || isAddressHintLine($0)? nil: $0}
+        .flatMap { $0.isEmpty || isAddressHintLine($0) ? nil : $0}
         normalized.etaText = record.etaText
         .map { $0.trimmingCharacters(in:.whitespaces)}
-        .flatMap { $0.isEmpty? nil: $0}
+        .flatMap { $0.isEmpty ? nil : $0}
         normalized.imageURL = ParcelNormalizer.normalizeImageURL(record.imageURL)
-        normalized.titleSource = normalized.title!= nil
+        normalized.titleSource = normalized.title != nil
         ? (record.titleSource ?? inferTitleSource(record.sources))
         : nil
-        normalized.pickupSource = (normalized.pickupCode!= nil || normalized.station!= nil)
+        normalized.pickupSource = (normalized.pickupCode != nil || normalized.station != nil)
         ? (record.pickupSource ?? inferPickupSource(record.sources))
         : nil
         if record.manualPickedUp {
             normalized.status = .pickedUp
-        } else if record.status == .inTransit, normalized.pickupCode!= nil {
+        } else if record.status == .inTransit, normalized.pickupCode != nil {
             normalized.status = .pendingPickup
         }
         normalized.platformOrderId = effectivePlatformOrderId(record)
@@ -517,7 +517,7 @@ enum ParcelMerger {
         aliases: [String: String],
         manualPickups: [ManualPickupMark]
     ) -> Bool {
-        guard!manualPickups.isEmpty else { return false}
+        guard !manualPickups.isEmpty else { return false}
         let normTrackingNo = ParcelNormalizer.normalizeTrackingNo(record.trackingNo)
         let normStation = ParcelNormalizer.normalizeStation(record.station, aliases: aliases)
         let normPickup = ParcelNormalizer.normalizePickupCode(record.pickupCode)
@@ -527,14 +527,14 @@ enum ParcelMerger {
             let markNormTracking = ParcelNormalizer.normalizeTrackingNo(mark.trackingNo)
             let markRawJdOrderId = rawJdOrderId(fromOrderKey: mark.platformOrderId ?? mark.recordId)
             let idOrOrderMatch = mark.recordId == record.id
-            || (recordOrderId!= nil && (mark.recordId == recordOrderId || mark.platformOrderId == recordOrderId))
-            let trackingMatch = (markNormTracking!= nil && markNormTracking == normTrackingNo)
-            || (markRawJdOrderId!= nil && markRawJdOrderId == normTrackingNo)
-            || (recordRawJdOrderId!= nil && markNormTracking == recordRawJdOrderId)
+            || (recordOrderId != nil && (mark.recordId == recordOrderId || mark.platformOrderId == recordOrderId))
+            let trackingMatch = (markNormTracking != nil && markNormTracking == normTrackingNo)
+            || (markRawJdOrderId != nil && markRawJdOrderId == normTrackingNo)
+            || (recordRawJdOrderId != nil && markNormTracking == recordRawJdOrderId)
             let stationPickupMatch = normTrackingNo == nil
-            && mark.normalizedStation!= nil
-            && mark.pickupCode!= nil
-            && normPickup!= nil
+            && mark.normalizedStation != nil
+            && mark.pickupCode != nil
+            && normPickup != nil
             && normStation == mark.normalizedStation
             && normPickup == ParcelNormalizer.normalizePickupCode(mark.pickupCode)
             && abs(record.updatedAt.timeIntervalSince(mark.markedAt)) <= tier3Window
@@ -558,7 +558,7 @@ enum ParcelMerger {
     }
 
     private static func hasConflictingTail(_ left: String?, _ right: String?) -> Bool {
-        left!= nil && right!= nil && left!= right
+        left != nil && right != nil && left != right
     }
 
     private static func normalizeStationAliasKey(_ raw: String) -> String {
@@ -573,7 +573,7 @@ enum ParcelMerger {
         for (key, value) in rawAliases {
             let cleanKey = normalizeStationAliasKey(key)
             let cleanValue = value.trimmingCharacters(in:.whitespaces)
-            if!cleanKey.isEmpty,!cleanValue.isEmpty {
+            if !cleanKey.isEmpty, !cleanValue.isEmpty {
                 result[cleanKey] = cleanValue
             }
         }
@@ -646,16 +646,16 @@ final class ParcelStore: ObservableObject {
         trackingNo: String?,
         carrier: String?
     ) -> ParcelRecord {
-        let hasPickup =!(pickupCode?.trimmingCharacters(in:.whitespaces).isEmpty ?? true)
+        let hasPickup = !(pickupCode?.trimmingCharacters(in:.whitespaces).isEmpty ?? true)
         return add(ParcelRecord(
                 trackingNo: trackingNo,
                 pickupCode: pickupCode,
                 station: station,
                 title: title,
                 carrier: carrier,
-                status: hasPickup?.pendingPickup:.inTransit,
+                status : hasPickup ? .pendingPickup : .inTransit,
                 sources: [.manual],
-                titleSource: title == nil? nil:.manual,
+                titleSource : title == nil ? nil : .manual,
                 pickupSource:.manual
         ))
     }
@@ -687,8 +687,8 @@ final class ParcelStore: ObservableObject {
             return
         }
         records[index].manualPickedUp = false
-        records[index].status = records[index].pickupCode!= nil?.pendingPickup:.inTransit
-        records[index].deliveryStage = records[index].pickupCode!= nil?.arrivedStation: nil
+        records[index].status = records[index].pickupCode != nil ? .pendingPickup : .inTransit
+        records[index].deliveryStage = records[index].pickupCode != nil ? .arrivedStation : nil
         records[index].updatedAt = Date()
         save()
     }
@@ -709,7 +709,7 @@ final class ParcelStore: ObservableObject {
     func setStationAlias(rawStation: String, canonicalStation: String) {
         let key = rawStation.trimmingCharacters(in:.whitespaces)
         let target = canonicalStation.trimmingCharacters(in:.whitespaces)
-        guard!key.isEmpty else { return}
+        guard !key.isEmpty else { return}
         if target.isEmpty {
             stationAliases.removeValue(forKey: key)
         } else {
