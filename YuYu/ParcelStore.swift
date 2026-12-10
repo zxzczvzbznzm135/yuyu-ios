@@ -246,7 +246,7 @@ enum ParcelMerger {
         incoming: ParcelRecord,
         aliases: [String: String]
     ) -> ParcelRecord {
-        let mergedPlatformOrderId = effectivePlatformOrderId(existing)?? effectivePlatformOrderId(incoming)
+        let mergedPlatformOrderId = effectivePlatformOrderId(existing) ?? effectivePlatformOrderId(incoming)
         let mergedTrackingNo = selectPreferredTrackingNo(
             existing: existing.trackingNo,
             incoming: incoming.trackingNo,
@@ -254,7 +254,7 @@ enum ParcelMerger {
         )
         let mergedTail = ParcelNormalizer.extractTrackingTail(
             trackingNo: mergedTrackingNo,
-            explicitTail: incoming.trackingTail?? existing.trackingTail
+            explicitTail: incoming.trackingTail ?? existing.trackingTail
         )
 
         // title 优先级：用户备注 > 电商商品名 > 快递/通知默认文案
@@ -273,7 +273,7 @@ enum ParcelMerger {
         // carrier / trace / eta：优先更靠后的物流进度，同进度再按更新时间取新
         func progressKey(_ record: ParcelRecord) -> Int {
             record.status.stage * 100
-            + (record.deliveryStage?.rank?? -1) * 10
+            + (record.deliveryStage?.rank ?? -1) * 10
             + (record.trackingNo!= nil? 1: 0)
         }
         let preferIncoming = progressKey(incoming)!= progressKey(existing)
@@ -298,26 +298,26 @@ enum ParcelMerger {
             pickupCode: mergedPickupCode,
             station: mergedStation,
             title: mergedTitle,
-            carrier: preferIncoming? (incoming.carrier?? existing.carrier)
-            : (existing.carrier?? incoming.carrier),
+            carrier: preferIncoming? (incoming.carrier ?? existing.carrier)
+            : (existing.carrier ?? incoming.carrier),
             status: mergedStatus,
             sources: existing.sources.union(incoming.sources),
             latestTrace: selectPreferredTrace(
                 existing: existing.latestTrace, incoming: incoming.latestTrace,
                 preferIncoming: preferIncoming
             ),
-            etaText: preferIncoming? (incoming.etaText?? existing.etaText)
-            : (existing.etaText?? incoming.etaText),
+            etaText: preferIncoming? (incoming.etaText ?? existing.etaText)
+            : (existing.etaText ?? incoming.etaText),
             updatedAt: max(existing.updatedAt, incoming.updatedAt),
             manualPickedUp: mergedManualPickedUp,
             titleSource: mergedTitleSource,
-            pickupSource: pickupWinner?? stationWinner,
+            pickupSource: pickupWinner ?? stationWinner,
             deliveryStage: selectMergedDeliveryStage(
                 existing: existing.deliveryStage, incoming: incoming.deliveryStage,
                 mergedStatus: mergedStatus
             ),
-            imageURL: newerFirst? (incoming.imageURL?? existing.imageURL)
-            : (existing.imageURL?? incoming.imageURL),
+            imageURL: newerFirst? (incoming.imageURL ?? existing.imageURL)
+            : (existing.imageURL ?? incoming.imageURL),
             platformOrderId: mergedPlatformOrderId
         )
     }
@@ -373,8 +373,8 @@ enum ParcelMerger {
         let left = existing.title.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
         let right = incoming.title.flatMap { $0.trimmingCharacters(in:.whitespaces).isEmpty? nil: $0}
         if left == nil, right == nil { return (nil, nil)}
-        let leftSource = existing.titleSource?? inferTitleSource(existing.sources)
-        let rightSource = incoming.titleSource?? inferTitleSource(incoming.sources)
+        let leftSource = existing.titleSource ?? inferTitleSource(existing.sources)
+        let rightSource = incoming.titleSource ?? inferTitleSource(incoming.sources)
         guard let left else { return (right, rightSource)}
         guard let right else { return (left, leftSource)}
         let leftRank = titleRank(title: left, source: leftSource, carrier: existing.carrier, station: existing.station)
@@ -437,8 +437,8 @@ enum ParcelMerger {
 
         // 同优先级且同一品牌驿站时，保留更具体的校区/楼栋门店名
         if leftRank == rightRank {
-            let leftNorm = ParcelNormalizer.normalizeStation(leftResolved, aliases: aliases)?? ""
-            let rightNorm = ParcelNormalizer.normalizeStation(rightResolved, aliases: aliases)?? ""
+            let leftNorm = ParcelNormalizer.normalizeStation(leftResolved, aliases: aliases) ?? ""
+            let rightNorm = ParcelNormalizer.normalizeStation(rightResolved, aliases: aliases) ?? ""
             if rightNorm.hasSuffix(leftNorm), rightNorm.count > leftNorm.count {
                 return (rightResolved, incoming.pickupSource)
             }
@@ -498,10 +498,10 @@ enum ParcelMerger {
         .flatMap { $0.isEmpty? nil: $0}
         normalized.imageURL = ParcelNormalizer.normalizeImageURL(record.imageURL)
         normalized.titleSource = normalized.title!= nil
-        ? (record.titleSource?? inferTitleSource(record.sources))
+        ? (record.titleSource ?? inferTitleSource(record.sources))
         : nil
         normalized.pickupSource = (normalized.pickupCode!= nil || normalized.station!= nil)
-        ? (record.pickupSource?? inferPickupSource(record.sources))
+        ? (record.pickupSource ?? inferPickupSource(record.sources))
         : nil
         if record.manualPickedUp {
             normalized.status = .pickedUp
@@ -525,7 +525,7 @@ enum ParcelMerger {
         let recordRawJdOrderId = rawJdOrderId(fromOrderKey: recordOrderId)
         return manualPickups.contains { mark in
             let markNormTracking = ParcelNormalizer.normalizeTrackingNo(mark.trackingNo)
-            let markRawJdOrderId = rawJdOrderId(fromOrderKey: mark.platformOrderId?? mark.recordId)
+            let markRawJdOrderId = rawJdOrderId(fromOrderKey: mark.platformOrderId ?? mark.recordId)
             let idOrOrderMatch = mark.recordId == record.id
             || (recordOrderId!= nil && (mark.recordId == recordOrderId || mark.platformOrderId == recordOrderId))
             let trackingMatch = (markNormTracking!= nil && markNormTracking == normTrackingNo)
@@ -581,7 +581,7 @@ enum ParcelMerger {
     }
 
     private static func resolveAliasDisplay(_ station: String, aliases: [String: String]) -> String {
-        aliases[normalizeStationAliasKey(station)]?? station
+        aliases[normalizeStationAliasKey(station)] ?? station
     }
 }
 
@@ -646,7 +646,7 @@ final class ParcelStore: ObservableObject {
         trackingNo: String?,
         carrier: String?
     ) -> ParcelRecord {
-        let hasPickup =!(pickupCode?.trimmingCharacters(in:.whitespaces).isEmpty?? true)
+        let hasPickup =!(pickupCode?.trimmingCharacters(in:.whitespaces).isEmpty ?? true)
         return add(ParcelRecord(
                 trackingNo: trackingNo,
                 pickupCode: pickupCode,
