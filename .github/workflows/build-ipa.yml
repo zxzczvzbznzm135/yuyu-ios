@@ -1,0 +1,51 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore large assets
+        run: |
+          cat YuYu/Assets.xcassets/AppIcon.appiconset/Icon1024.png.b64.part* | base64 -D -o YuYu/Assets.xcassets/AppIcon.appiconset/Icon1024.png
+          for f in YuYu/campus3d/vendor/three.module.min.js YuYu/xinyu_campus.geojson YuYu/campus3d/app.js; do
+            cat "$f".gz.b64.part* | base64 -D | gunzip > "$f"
+          done
+
+      - name: Build (no code signing)
+        run: |
+          xcodebuild -project YuYu.xcodeproj -scheme YuYu \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Package IPA
+        run: |
+          APP_PATH=$(find build -name 'YuYu.app' -type d | head -1)
+          echo "App bundle: $APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r YuYu-unsigned.ipa Payload
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YuYu-unsigned-ipa
+          path: YuYu-unsigned.ipa
+
+      - name: Publish IPA to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload ios-latest YuYu-unsigned.ipa --clobber \
+          || gh release create ios-latest YuYu-unsigned.ipa \
+               --title "YuYu iOS (unsigned IPA)" \
+               --notes "Unsigned IPA built by GitHub Actions. Install with AltStore or SideStore, which re-signs it with your own Apple ID."
