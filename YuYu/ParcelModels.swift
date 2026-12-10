@@ -294,7 +294,7 @@ enum ParcelNormalizer {
         let fullwidthParens: [Character: Character] = ["（": "(", "）": ")", "【": "[", "】": "]"]
         var compact = ""
         for ch in raw where!ch.isWhitespace {
-            compact.append(fullwidthParens[ch]?? ch)
+            compact.append(fullwidthParens[ch] ?? ch)
         }
         compact = compact.trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
         guard!compact.isEmpty else { return nil}
@@ -354,7 +354,7 @@ enum ParcelNormalizer {
     static func normalizeCarrier(_ raw: String?) -> String? {
         guard let raw,!raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         let text = removingWhitespace(raw)
-        return ParcelCarrierRegistry.normalizeName(text)?? text
+        return ParcelCarrierRegistry.normalizeName(text) ?? text
     }
 }
 
@@ -367,7 +367,7 @@ enum ParcelCarrierRegistry {
         var textIgnoreCaseKeywords: [String] = []
         var trackingPrefixes: [String] = []
 
-        var effectiveTextKeywords: [String] { textKeywords?? normalizeKeywords}
+        var effectiveTextKeywords: [String] { textKeywords ?? normalizeKeywords}
     }
 
     private static let specs: [Spec] = [
@@ -426,6 +426,6 @@ enum ParcelCarrierRegistry {
 
 /// 收货地址行不是物流轨迹（对照原 isAddressHintLine）。
 func isAddressHintLine(_ text: String?) -> Bool {
-    let clean = text?.trimmingCharacters(in:.whitespaces)?? ""
+    let clean = text?.trimmingCharacters(in:.whitespaces) ?? ""
     return clean.hasPrefix("收货地址") || clean.hasPrefix("送货地址") || clean.hasPrefix("配送地址")
 }
