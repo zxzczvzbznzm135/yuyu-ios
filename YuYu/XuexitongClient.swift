@@ -226,7 +226,7 @@ let name = raw.trimmingCharacters(in:.whitespaces)
 if name.isEmpty || systemSenders.contains(name) { return ""}
 if name.contains(where: { $0.isNumber}) { return ""}
 if name.hasSuffix("老师") || name.hasSuffix("助教") || name.hasSuffix("管理员") { return name}
-return name.count <= 6? "\(name)老师": ""
+return name.count <= 6 ? "\(name)老师" : ""
 }
 
 /// 「明科楼713（软件室2）」→「明科楼713」：胶囊里只保留主地点。
