@@ -33,7 +33,7 @@ var endText: String { Self.timeText(end)}
 
 static func timeText(_ date: Date) -> String {
 let comps = Calendar.current.dateComponents([.hour,.minute], from: date)
-return String(format: "%02d:%02d", comps.hour?? 0, comps.minute?? 0)
+return String(format: "%02d:%02d", comps.hour ?? 0, comps.minute ?? 0)
 }
 }
 
@@ -65,7 +65,7 @@ var refreshMinutes: Int = 30
 var ringProgress: Int = 0
 var nextText: String?
 
-var needsMinuteTick: Bool { kind ==.countdown || kind ==.inClass}
+var needsMinuteTick: Bool { kind == .countdown || kind == .inClass}
 }
 
 struct YuYuWidgetSnapshot: Codable, Equatable {
@@ -99,14 +99,14 @@ today: []
 enum YuYuWidgetCoding {
 static var encoder: JSONEncoder {
 let encoder = JSONEncoder()
-encoder.dateEncodingStrategy =.iso8601
+encoder.dateEncodingStrategy = .iso8601
 encoder.outputFormatting = [.sortedKeys]
 return encoder
 }
 
 static var decoder: JSONDecoder {
 let decoder = JSONDecoder()
-decoder.dateDecodingStrategy =.iso8601
+decoder.dateDecodingStrategy = .iso8601
 return decoder
 }
 
