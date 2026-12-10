@@ -979,8 +979,7 @@ struct ShowerView: View {
                     let balance = model.accountBalances[phone]
                     Text(balance?.source ?? "账户余额")
                         .font(.caption).foregroundStyle(.secondary)
-                    Text(balance.map { "¥ \($0.amount)" }
-                         ?? (model.refreshingAccounts ? "读取中…" : "暂未获取"))
+                    Text(balance.map { "¥ \($0.amount)" } ?? (model.refreshingAccounts ? "读取中…" : "暂未获取"))
                         .font(.title3.bold())
                     if let error = model.accountBalanceErrors[phone] {
                         Text("余额未更新：\(error)")
