@@ -139,7 +139,7 @@ for pattern in deadlinePatterns {
 let raw = firstMatch(pattern, in: text)?.group(1)?
 .trimmingCharacters(in:.whitespaces) ?? ""
 let cleaned = raw.trimmingCharacters(in: CharacterSet(charactersIn: " ：:，,。；;"))
-if!cleaned.isEmpty { return String(cleaned.prefix(28))}
+if !cleaned.isEmpty { return String(cleaned.prefix(28))}
 }
 return nil
 }
@@ -187,11 +187,11 @@ let diff = now - millis
 if diff < 0 { return format(millis, "M月d日 HH:mm")}
 let minutes = diff / 60_000
 switch minutes {
-case..<1: return "刚刚"
-case..<60: return "\(minutes)分钟前"
-case..<(24 * 60): return "\(minutes / 60)小时前"
-case..<(48 * 60): return "昨天 " + format(millis, "HH:mm")
-case..<(7 * 24 * 60): return "\(minutes / (24 * 60))天前"
+case ..<1: return "刚刚"
+case ..<60: return "\(minutes)分钟前"
+case ..<(24 * 60): return "\(minutes / 60)小时前"
+case ..<(48 * 60): return "昨天 " + format(millis, "HH:mm")
+case ..<(7 * 24 * 60): return "\(minutes / (24 * 60))天前"
 default: return format(millis, "M月d日")
 }
 }
@@ -200,9 +200,9 @@ static func fetchAge(millis: Int64, now: Int64 = Int64(Date().timeIntervalSince1
 if millis <= 0 { return "尚未抓取"}
 let minutes = max(now - millis, 0) / 60_000
 switch minutes {
-case..<1: return "刚刚抓取"
-case..<60: return "\(minutes)分钟前抓取"
-case..<(24 * 60): return "\(minutes / 60)小时前抓取"
+case ..<1: return "刚刚抓取"
+case ..<60: return "\(minutes)分钟前抓取"
+case ..<(24 * 60): return "\(minutes / 60)小时前抓取"
 default: return "昨天抓取"
 }
 }
@@ -215,7 +215,7 @@ var stripped = replace(#"^\s*[\[]\s*[:：]?\s*"#,
 in: text, with: "")
 stripped = replace(#"^\s*(作业|签到|公告|通知|测验|考试)\s*[:：]\s*"#, in: stripped, with: "")
 .trimmingCharacters(in:.whitespaces)
-return stripped.isEmpty? text: stripped
+return stripped.isEmpty ? text : stripped
 }
 
 private static let systemSenders: Set<String> = ["学习通知", "系统通知", "超星", "学习通", "通知中心", "教务通知"]
@@ -237,7 +237,7 @@ guard let cut = text.firstIndex(where: { "（(【[".contains($0)}),
 text.distance(from: text.startIndex, to: cut) > 1 else { return text}
 let head = String(text[..<cut])
 .trimmingCharacters(in: CharacterSet(charactersIn: " ·,，、"))
-return head.isEmpty? text: head
+return head.isEmpty ? text : head
 }
 
 /// 课程名精简：`WEB应用开发技术（2026春）` → `WEB应用开发技术`。
@@ -245,10 +245,10 @@ static func shortCourse(_ raw: String) -> String {
 let text = raw.trimmingCharacters(in:.whitespaces)
 if text.isEmpty { return ""}
 let head = shortPlace(text)
-if head!= text { return head}
+if head != text { return head}
 if let group = firstMatch(#"^(.+?)[\s·]*[-—]\s*20\d{2}.*$"#, in: text)?.group(1) {
 let trimmed = group.trimmingCharacters(in:.whitespaces)
-if!trimmed.isEmpty { return trimmed}
+if !trimmed.isEmpty { return trimmed}
 }
 return text
 }
@@ -267,7 +267,7 @@ let line = rawLine.trimmingCharacters(in:.whitespaces)
 if contains(#"^课程名称\s*[:：]"#, in: line) { continue}
 if let name = firstMatch(#"^作业名称\s*[:：]\s*(.+)$"#, in: line)?.group(1) {
 let key = replace(#"\s"#, in: name, with: "")
-if!key.isEmpty, titleKey.contains(key) || (!attachKey.isEmpty && attachKey == key) {
+if !key.isEmpty, titleKey.contains(key) || (!attachKey.isEmpty && attachKey == key) {
 continue
 }
 }
@@ -282,9 +282,9 @@ continue
 kept.append(line)
 }
 let head: [String]
-if!start.isEmpty,!end.isEmpty { head = ["\(start) → \(end)"]}
-else if!start.isEmpty { head = [start]}
-else if!end.isEmpty { head = [end]}
+if !start.isEmpty, !end.isEmpty { head = ["\(start) → \(end)"]}
+else if !start.isEmpty { head = [start]}
+else if !end.isEmpty { head = [end]}
 else { head = []}
 return replace(#"\n{3,}"#, in: (head + kept).joined(separator: "\n"), with: "\n\n")
 .trimmingCharacters(in:.whitespacesAndNewlines)
@@ -295,7 +295,7 @@ static func matchCourseName(title: String, content: String, courseNames: [String
 let haystack = (title + " " + content).replacingOccurrences(of: " ", with: "").lowercased()
 func hit(_ candidate: String) -> Bool {
 let key = candidate.replacingOccurrences(of: " ", with: "").lowercased()
-return!candidate.trimmingCharacters(in:.whitespaces).isEmpty && haystack.contains(key)
+return !candidate.trimmingCharacters(in:.whitespaces).isEmpty && haystack.contains(key)
 }
 if let best = courseNames.filter(hit).max(by: { $0.count < $1.count}) { return best}
 // 教务课名常带方向/班级后缀（如「软件工程（卓越班）」），通知里只写主干名。
@@ -324,7 +324,7 @@ return formatter.string(from: Date(timeIntervalSince1970: Double(millis) / 1000)
 }
 
 static func contains(_ pattern: String, in text: String) -> Bool {
-firstMatch(pattern, in: text)!= nil
+firstMatch(pattern, in: text) != nil
 }
 
 static func replace(_ pattern: String, in text: String, with template: String,
@@ -474,7 +474,7 @@ enum NoticeExtract {
         }
         // 短格式「07-02 19:30」没有年份：以通知发出时间的年份为基准，跨年时补一年
         let refDate = refMillis > 0
-            ? Date(timeIntervalSince1970: Double(refMillis) / 1000) : Date()
+            ? Date(timeIntervalSince1970 : Double(refMillis) / 1000) : Date()
         let year = calendar.component(.year, from: refDate)
         for format in ["yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm"] {
             if let date = NoticeFormat.date(from: "\(year)-\(text)", format: format) {
@@ -556,7 +556,7 @@ enum NoticeExtract {
                 deadlineMillis: deadline,
                 deadlineEstimated: estimated && deadline != nil,
                 status: statusOf(deadline: deadline, now: now),
-                submitState: notSubmitted ? .notSubmitted : .unknown,
+                submitState : notSubmitted ? .notSubmitted : .unknown,
                 reminderCount: list.count,
                 latest: latest,
                 longWindow: windowDays > 30
@@ -641,7 +641,7 @@ enum NoticeExtract {
             let current = weekday == 1 ? 7 : weekday - 1
             if prefix == "下周" {
                 let delta = (target - current + 7) % 7
-                return calendar.date(byAdding: .day, value: delta == 0 ? 7 : delta + 7, to: today)
+                return calendar.date(byAdding : .day, value : delta == 0 ? 7 : delta + 7, to : today)
             }
             return calendar.date(byAdding: .day, value: (target - current + 7) % 7, to: today)
         }
@@ -659,7 +659,7 @@ enum NoticeExtract {
             if !isChange { continue }
 
             let ref = notice.timeMillis > 0
-                ? Date(timeIntervalSince1970: Double(notice.timeMillis) / 1000) : now
+                ? Date(timeIntervalSince1970 : Double(notice.timeMillis) / 1000) : now
             var course = firstGroup(#"^课程名称\s*[:：]\s*(.+)$"#, in: text,
                                     options: [.anchorsMatchLines])
             if course.isEmpty {
@@ -707,7 +707,7 @@ enum NoticeExtract {
             }
             let before = text.components(separatedBy: "调整到").first ?? text
             let fromPeriods = firstMatch(#"(?:上午|下午|晚上)\s*([0-9][0-9.、,，\-]*)\s*节"#,
-                                         in: before.isEmpty ? text : before)
+                                         in : before.isEmpty ? text : before)
                 .flatMap { $0.group(1) }.flatMap(periodsOf)
 
             if let targetDate, let targetPeriods {
@@ -968,7 +968,7 @@ final class XuexitongClient: ObservableObject {
         do {
             let first = !store.baselineDone()
             // 首次多取一页建立较完整的历史；日常轮询只取第一页，降低风控与流量。
-            let fetched = try await fetchWithRelogin(pages: first ? 2 : 1)
+            let fetched = try await fetchWithRelogin(pages : first ? 2 : 1)
             let merged = mergeNotices(fetched: fetched, old: store.notices(),
                                        locallyRead: store.localReadIds(), firstBaseline: first)
             store.saveNotices(merged.notices)
