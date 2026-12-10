@@ -162,7 +162,7 @@ static func cleanName(_ raw: String) -> String {
 let cleaned = replacing(
 raw, pattern: "[（(【\\[][^（）()\\[\\]]*[）)】\\]]", template: ""
 ).trimmingCharacters(in:.whitespaces)
-return cleaned.isEmpty? raw.trimmingCharacters(in:.whitespaces): cleaned
+return cleaned.isEmpty ? raw.trimmingCharacters(in : .whitespaces) : cleaned
 }
 
 /// 用户自定义简称 > 清洗后全称。
@@ -186,7 +186,7 @@ text = replacing(text, pattern: "体育馆主馆", template: "体育馆")
 text = replacing(text, pattern: "实训室$", template: "实训")
 text = replacing(text, pattern: "^(运动场|室外田径场|田径场)", template: "操场")
 let trimmed = text.trimmingCharacters(in:.whitespaces)
-return trimmed.isEmpty? raw.trimmingCharacters(in:.whitespaces): trimmed
+return trimmed.isEmpty ? raw.trimmingCharacters(in : .whitespaces) : trimmed
 }
 }
 
@@ -234,7 +234,7 @@ let startDay = calendar.startOfDay(for: termStart)
 let totalWeeks = termWeeks ?? max(16, courses.map(\.endWeek).max() ?? 16)
 let week = weekNumber(of: today, termStart: startDay, calendar: calendar)
 
-guard!courses.isEmpty else {
+guard !courses.isEmpty else {
 return YuYuWidgetSnapshot(
 generatedAt: now, week: week,
 status: YuYuWidgetStatus(
@@ -253,7 +253,7 @@ return courses
 .filter {
 $0.dayOfWeek == weekday
 && $0.occurs(inWeek: dayWeek)
-&&!hiddenKeys.contains($0.stableKey)
+&& !hiddenKeys.contains($0.stableKey)
 }
 .compactMap { course -> YuYuWidgetCourse? in
 guard periods.indices.contains(course.startPeriod - 1),
@@ -268,7 +268,7 @@ byAdding:.minute, value: startMin, to: day) ?? day
 let end = calendar.date(
 byAdding:.minute, value: endMin, to: day) ?? day
 let state: YuYuWidgetCourseState
-if day!= today || now < start {
+if day != today || now < start {
 state = .upcoming
 } else if now > end {
 state = .past
@@ -296,14 +296,14 @@ for offset in 0...7 {
 guard let day = calendar.date(byAdding:.day, value: offset, to: today)
 else { continue}
 let list = coursesOfDay(day)
-if nextDay == nil,!list.isEmpty {
+if nextDay == nil, !list.isEmpty {
 nextDay = day
 nextDayCourses = list
 }
 if nextCourse == nil {
 nextCourse = list.first { $0.state == .upcoming}
 }
-if nextDay!= nil, nextCourse!= nil { break}
+if nextDay != nil, nextCourse != nil { break}
 }
 // 未来第一个有课日（今天全部结束/无课时的预告用）
 var futureDay: Date?
@@ -312,7 +312,7 @@ for offset in 1...7 {
 guard let day = calendar.date(byAdding:.day, value: offset, to: today)
 else { continue}
 let list = coursesOfDay(day)
-if!list.isEmpty {
+if !list.isEmpty {
 futureDay = day
 futureCourses = list
 break
@@ -320,12 +320,12 @@ break
 }
 
 let inTerm = today >= startDay && week >= 1 && week <= totalWeeks
-let todayCourses = inTerm? coursesOfDay(today): []
+let todayCourses = inTerm ? coursesOfDay(today) : []
 let current = todayCourses.first { $0.state == .current}
 let next = todayCourses.first { $0.state == .upcoming}
 
 let status: YuYuWidgetStatus
-if!inTerm {
+if !inTerm {
 status = idleOrVacation(
 nextDay: nextDay, nextCourses: nextDayCourses,
 today: today, vacation: true, calendar: calendar)
@@ -333,7 +333,7 @@ today: today, vacation: true, calendar: calendar)
 status = inClassStatus(current, now: now)
 } else if let next {
 status = countdownOrGap(next: next, now: now, todayCourses: todayCourses)
-} else if!todayCourses.isEmpty {
+} else if !todayCourses.isEmpty {
 status = dayOverStatus(
 nextDay: futureDay, nextCourses: futureCourses,
 today: today, calendar: calendar)
@@ -349,7 +349,7 @@ generatedAt: now,
 week: week,
 status: status,
 today: todayCourses,
-tomorrow: showTomorrow? (status.kind == .vacation? nextDayCourses: futureCourses): [],
+tomorrow : showTomorrow ? (status.kind == .vacation ? nextDayCourses : futureCourses) : [],
 tomorrowLabel: "明日课程",
 nextCourse: nextCourse,
 currentCourse: current
@@ -385,7 +385,7 @@ wrote = true
 if let container = FileManager.default.containerURL(
 forSecurityApplicationGroupIdentifier: YuYuWidgetCoding.appGroupID) {
 let file = container.appendingPathComponent(YuYuWidgetCoding.fileName)
-if (try? data.write(to: file, options:.atomic))!= nil {
+if (try? data.write(to: file, options:.atomic)) != nil {
 wrote = true
 }
 }
@@ -419,7 +419,7 @@ let elapsed = min(max(total - remaining, 0), total)
 return YuYuWidgetStatus(
 kind:.inClass, tone:.active, label: "正在上课",
 title: course.name, titleShort: course.nameShort,
-place: course.place.isEmpty? nil: course.place,
+place : course.place.isEmpty ? nil : course.place,
 cardLabel: "还剩", cardMain: "\(remaining)", cardPost: "分钟",
 courseKey: course.key,
 refreshMinutes: 1,
@@ -437,7 +437,7 @@ kind:.countdown, tone:.soon, label: "即将上课",
 title: next.name, titleShort: next.nameShort,
 bigNumber: String(format: "%02d", max(minutes, 0)),
 unit: "分钟后",
-place: next.place.isEmpty? nil: next.place,
+place : next.place.isEmpty ? nil : next.place,
 cardLabel: "预计 \(next.startText) 上课",
 courseKey: next.key,
 refreshMinutes: 1, ringProgress: 22
@@ -447,7 +447,7 @@ if let lastPast = todayCourses.last(where: { $0.state == .past}) {
 return YuYuWidgetStatus(
 kind:.courseGap, tone:.done, label: "已下课",
 title: lastPast.name, titleShort: lastPast.nameShort,
-place: lastPast.place.isEmpty? nil: lastPast.place,
+place : lastPast.place.isEmpty ? nil : lastPast.place,
 courseKey: lastPast.key,
 refreshMinutes: 5
 )
@@ -457,10 +457,10 @@ kind:.countdown, tone:.next, label: "下一节课",
 title: next.name, titleShort: next.nameShort,
 bigNumber: minutes > 99? "99+": "\(minutes)",
 unit: "分钟后",
-place: next.place.isEmpty? nil: next.place,
+place : next.place.isEmpty ? nil : next.place,
 cardLabel: "预计 \(next.startText) 上课",
 courseKey: next.key,
-refreshMinutes: minutes > 60? 15: 5, ringProgress: 14
+refreshMinutes : minutes > 60 ? 15 : 5, ringProgress : 14
 )
 }
 
@@ -483,7 +483,7 @@ nextDay: Date?, nextCourses: [YuYuWidgetCourse],
 today: Date, vacation: Bool, calendar: Calendar
 ) -> YuYuWidgetStatus {
 YuYuWidgetStatus(
-kind: vacation?.vacation:.noToday, tone:.idle,
+kind : vacation ? .vacation : .noToday, tone : .idle,
 label: vacation? "假期中": "今天无课",
 title: vacation? "假期中": "今天没有课程",
 restText: vacation && nextCourses.isEmpty? "下学期见": "好好休息一下吧",
@@ -513,7 +513,7 @@ return "\(label) \(first.startText) · \(first.name)"
 /// 学期周序号（不钳制：开学前 ≤0，假期后 > 总周数）。
 private static func weekNumber(of day: Date, termStart: Date, calendar: Calendar) -> Int {
 let days = calendar.dateComponents([.day], from: termStart, to: day).day ?? 0
-let quotient = days >= 0? days / 7: -((-days + 6) / 7)
+let quotient = days >= 0 ? days / 7 : -((-days + 6) / 7)
 return quotient + 1
 }
 }
