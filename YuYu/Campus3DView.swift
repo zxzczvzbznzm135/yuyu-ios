@@ -13,8 +13,7 @@ import WebKit
 
 struct Campus3DView: View {
     private var indexURL: URL? {
-        Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "campus3d")
-        ?? Bundle.main.resourceURL?.appendingPathComponent("campus3d/index.html")
+        Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "campus3d") ?? Bundle.main.resourceURL?.appendingPathComponent("campus3d/index.html")
     }
 
     private var resourceAvailable: Bool {
