@@ -568,8 +568,7 @@ struct CourseNoteEditorView: View {
         _text = State(initialValue: existing?.content ?? "")
         _imageFileNames = State(initialValue: existing?.imageFileNames ?? [])
         _remindEnabled = State(initialValue: existing?.remindAt != nil)
-        _remindAt = State(initialValue: existing?.remindAt
-                          ?? Date().addingTimeInterval(24 * 3600))
+        _remindAt = State(initialValue: existing?.remindAt ?? Date().addingTimeInterval(24 * 3600))
         _remindText = State(initialValue: existing?.remindText ?? "")
     }
 
