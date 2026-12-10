@@ -43,7 +43,7 @@ var endText: String { Self.timeText(end)}
 
 static func timeText(_ date: Date) -> String {
 let comps = Calendar.current.dateComponents([.hour,.minute], from: date)
-return String(format: "%02d:%02d", comps.hour?? 0, comps.minute?? 0)
+return String(format: "%02d:%02d", comps.hour ?? 0, comps.minute ?? 0)
 }
 }
 
@@ -75,7 +75,7 @@ var refreshMinutes: Int = 30
 var ringProgress: Int = 0
 var nextText: String?
 
-var needsMinuteTick: Bool { kind ==.countdown || kind ==.inClass}
+var needsMinuteTick: Bool { kind == .countdown || kind == .inClass}
 }
 
 struct YuYuWidgetSnapshot: Codable, Equatable {
@@ -109,14 +109,14 @@ today: []
 enum YuYuWidgetCoding {
 static var encoder: JSONEncoder {
 let encoder = JSONEncoder()
-encoder.dateEncodingStrategy =.iso8601
+encoder.dateEncodingStrategy = .iso8601
 encoder.outputFormatting = [.sortedKeys]
 return encoder
 }
 
 static var decoder: JSONDecoder {
 let decoder = JSONDecoder()
-decoder.dateDecodingStrategy =.iso8601
+decoder.dateDecodingStrategy = .iso8601
 return decoder
 }
 
@@ -167,7 +167,7 @@ return cleaned.isEmpty? raw.trimmingCharacters(in:.whitespaces): cleaned
 
 /// 用户自定义简称 > 清洗后全称。
 static func shortName(_ cleaned: String, overrides: [String: String] = [:]) -> String {
-overrides[cleaned]?? cleaned
+overrides[cleaned] ?? cleaned
 }
 
 /// 教室缩写（规则与原 abbrRoom 一致）。
@@ -196,7 +196,7 @@ enum WidgetDataWriter {
 static let nameOverridesKey = "yuyu.nameOverrides"
 
 /// Widget 显示简称（课名→简称，对照原 SettingsStore.nameOverrides）。
-static func loadNameOverrides(defaults: UserDefaults =.standard) -> [String: String] {
+static func loadNameOverrides(defaults: UserDefaults = .standard) -> [String: String] {
 guard let data = defaults.data(forKey: nameOverridesKey),
 let decoded = try? JSONDecoder().decode([String: String].self, from: data)
 else { return [:]}
@@ -204,7 +204,7 @@ return decoded
 }
 
 static func setNameOverride(fullName: String, short: String,
-defaults: UserDefaults =.standard) {
+defaults: UserDefaults = .standard) {
 var overrides = loadNameOverrides(defaults: defaults)
 if short.trimmingCharacters(in:.whitespaces).isEmpty {
 overrides.removeValue(forKey: fullName)
@@ -231,7 +231,7 @@ now: Date = Date()
 let calendar = Calendar.current
 let today = calendar.startOfDay(for: now)
 let startDay = calendar.startOfDay(for: termStart)
-let totalWeeks = termWeeks?? max(16, courses.map(\.endWeek).max()?? 16)
+let totalWeeks = termWeeks ?? max(16, courses.map(\.endWeek).max() ?? 16)
 let week = weekNumber(of: today, termStart: startDay, calendar: calendar)
 
 guard!courses.isEmpty else {
@@ -264,16 +264,16 @@ let endMin = PresetPeriodTime.minutes(
 of: periods[course.endPeriod - 1].end)
 else { return nil}
 let start = calendar.date(
-byAdding:.minute, value: startMin, to: day)?? day
+byAdding:.minute, value: startMin, to: day) ?? day
 let end = calendar.date(
-byAdding:.minute, value: endMin, to: day)?? day
+byAdding:.minute, value: endMin, to: day) ?? day
 let state: YuYuWidgetCourseState
 if day!= today || now < start {
-state =.upcoming
+state = .upcoming
 } else if now > end {
-state =.past
+state = .past
 } else {
-state =.current
+state = .current
 }
 let fullName = WidgetTextCleaner.cleanName(course.name)
 return YuYuWidgetCourse(
@@ -301,7 +301,7 @@ nextDay = day
 nextDayCourses = list
 }
 if nextCourse == nil {
-nextCourse = list.first { $0.state ==.upcoming}
+nextCourse = list.first { $0.state == .upcoming}
 }
 if nextDay!= nil, nextCourse!= nil { break}
 }
@@ -321,8 +321,8 @@ break
 
 let inTerm = today >= startDay && week >= 1 && week <= totalWeeks
 let todayCourses = inTerm? coursesOfDay(today): []
-let current = todayCourses.first { $0.state ==.current}
-let next = todayCourses.first { $0.state ==.upcoming}
+let current = todayCourses.first { $0.state == .current}
+let next = todayCourses.first { $0.state == .upcoming}
 
 let status: YuYuWidgetStatus
 if!inTerm {
@@ -343,13 +343,13 @@ nextDay: futureDay, nextCourses: futureCourses,
 today: today, vacation: false, calendar: calendar)
 }
 
-let showTomorrow = status.kind ==.noToday || status.kind ==.vacation
+let showTomorrow = status.kind == .noToday || status.kind == .vacation
 return YuYuWidgetSnapshot(
 generatedAt: now,
 week: week,
 status: status,
 today: todayCourses,
-tomorrow: showTomorrow? (status.kind ==.vacation? nextDayCourses: futureCourses): [],
+tomorrow: showTomorrow? (status.kind == .vacation? nextDayCourses: futureCourses): [],
 tomorrowLabel: "明日课程",
 nextCourse: nextCourse,
 currentCourse: current
@@ -443,7 +443,7 @@ courseKey: next.key,
 refreshMinutes: 1, ringProgress: 22
 )
 }
-if let lastPast = todayCourses.last(where: { $0.state ==.past}) {
+if let lastPast = todayCourses.last(where: { $0.state == .past}) {
 return YuYuWidgetStatus(
 kind:.courseGap, tone:.done, label: "已下课",
 title: lastPast.name, titleShort: lastPast.nameShort,
@@ -498,7 +498,7 @@ private static func nextInfoText(
 today: Date, nextDay: Date?, first: YuYuWidgetCourse?, calendar: Calendar
 ) -> String? {
 guard let nextDay, let first else { return nil}
-let days = calendar.dateComponents([.day], from: today, to: nextDay).day?? 0
+let days = calendar.dateComponents([.day], from: today, to: nextDay).day ?? 0
 let marks = ["一", "二", "三", "四", "五", "六", "日"]
 let label: String
 switch days {
@@ -512,7 +512,7 @@ return "\(label) \(first.startText) · \(first.name)"
 
 /// 学期周序号（不钳制：开学前 ≤0，假期后 > 总周数）。
 private static func weekNumber(of day: Date, termStart: Date, calendar: Calendar) -> Int {
-let days = calendar.dateComponents([.day], from: termStart, to: day).day?? 0
+let days = calendar.dateComponents([.day], from: termStart, to: day).day ?? 0
 let quotient = days >= 0? days / 7: -((-days + 6) / 7)
 return quotient + 1
 }
@@ -528,8 +528,8 @@ static func publish(from store: CourseStore,
 presetStore: SchedulePresetStore? = nil) -> Bool {
 publish(
 courses: store.courses,
-periods: presetStore?.currentPeriodTimes?? periodTimes,
-hiddenKeys: presetStore?.hiddenCourseKeys?? HiddenCourses.load()
+periods: presetStore?.currentPeriodTimes ?? periodTimes,
+hiddenKeys: presetStore?.hiddenCourseKeys ?? HiddenCourses.load()
 )
 }
 }
