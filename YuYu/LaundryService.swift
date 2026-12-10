@@ -1475,15 +1475,8 @@ actor LaundryService {
         let id = laundryText(object, keys: ["id", "modeId", "washModeId", "cleanSelfModeId"])
         let name = laundryText(object, keys: ["name", "modeName", "title"])
         guard !id.isEmpty || !name.isEmpty else { return nil }
-        let duration = max(1, laundryInt(object["time"])
-            ?? laundryInt(object["duration"])
-            ?? laundryInt(object["dryTime"])
-            ?? laundryInt(object["runTime"])
-            ?? 30)
-        let price = laundryInt(object["price"])
-            ?? laundryInt(object["realPrice"])
-            ?? laundryInt(object["activityPrice"])
-            ?? 0
+        let duration = max(1, laundryInt(object["time"]) ?? laundryInt(object["duration"]) ?? laundryInt(object["dryTime"]) ?? laundryInt(object["runTime"]) ?? 30)
+        let price = laundryInt(object["price"]) ?? laundryInt(object["realPrice"]) ?? laundryInt(object["activityPrice"]) ?? 0
         let original = max(price, laundryInt(object["originalPrice"]) ?? price)
         let minTime = max(1, laundryInt(object["minTime"]) ?? laundryInt(object["minDryTime"]) ?? duration)
         let maxTime = max(minTime, laundryInt(object["maxTime"]) ?? laundryInt(object["maxDryTime"]) ?? duration)
@@ -1518,23 +1511,12 @@ actor LaundryService {
         let createdAt = parseTimestampMillis(object, keys: ["createTime", "consumeTime", "orderTime"]) ?? nowMillis
         let paidAt = parseTimestampMillis(object, keys: ["payTime", "paidTime"])
         let finishedAt = parseTimestampMillis(object, keys: ["finishTime", "endTime"])
-        let allConsume = laundryInt(object["allConsume"])
-            ?? laundryInt(object["realPay"])
-            ?? laundryInt(object["actualPay"])
-            ?? laundryInt(object["price"])
-            ?? 0
-        let pendingAmount = laundryInt(object["pendingAmount"])
-            ?? (status == .pendingPay ? allConsume : 0)
+        let allConsume = laundryInt(object["allConsume"]) ?? laundryInt(object["realPay"]) ?? laundryInt(object["actualPay"]) ?? laundryInt(object["price"]) ?? 0
+        let pendingAmount = laundryInt(object["pendingAmount"]) ?? (status == .pendingPay ? allConsume : 0)
         let originalPrice = max(allConsume,
                                 laundryInt(object["price"]) ?? laundryInt(object["orderAmount"]) ?? allConsume)
-        let coupon = laundryInt(object["bonusAmount"])
-            ?? laundryInt(object["couponAmount"])
-            ?? laundryInt(object["discountAmount"])
-            ?? 0
-        let durationMin = max(1, laundryInt(object["duration"])
-            ?? laundryInt(object["washTime"])
-            ?? laundryInt(object["dryTime"])
-            ?? 35)
+        let coupon = laundryInt(object["bonusAmount"]) ?? laundryInt(object["couponAmount"]) ?? laundryInt(object["discountAmount"]) ?? 0
+        let durationMin = max(1, laundryInt(object["duration"]) ?? laundryInt(object["washTime"]) ?? laundryInt(object["dryTime"]) ?? 35)
         var deviceInfo = [laundryText(object, keys: ["location", "deviceLocation"]),
                           laundryText(object["deviceName"])]
             .filter { !$0.isEmpty }
