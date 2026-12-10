@@ -636,7 +636,7 @@ final class ShowerBLEController: NSObject, ObservableObject {
     private func appendAndDispatch(_ bytes: Data) {
         rxBuffer.append(bytes)
         while let endIndex = rxBuffer.firstIndex(of: ShowerBleFrame.wireEnd) {
-            let wire = rxBuffer.subdata(in: 0...endIndex)
+            let wire = rxBuffer.subdata(in: 0..<(endIndex + 1))
             rxBuffer.removeSubrange(0...endIndex)
             guard let frame = ShowerBleFrame.parseWire(wire),
                   let payload = ShowerBleFrame.payload(of: frame) else { continue }
