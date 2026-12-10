@@ -29,7 +29,7 @@ struct ParsedParcel: Equatable {
         self.trackingNo = trackingNo
         self.trackingTail = trackingTail
         self.carrier = carrier
-        self.status = status ?? (pickupCode!= nil?.pendingPickup:.inTransit)
+        self.status = status ?? (pickupCode != nil ? .pendingPickup : .inTransit)
         self.latestTrace = latestTrace
     }
 
@@ -46,7 +46,7 @@ struct ParsedParcel: Equatable {
             sources: [source],
             latestTrace: latestTrace,
             updatedAt: now,
-            pickupSource: (pickupCode!= nil || station!= nil)? source: nil
+            pickupSource : (pickupCode != nil || station != nil) ? source : nil
         )
     }
 }
@@ -131,9 +131,9 @@ enum ParcelParser {
     static func parse(text: String, title: String? = nil) -> ParsedParcel? {
         let rawBody = text.trimmingCharacters(in:.whitespacesAndNewlines)
         let rawTitle = title?.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
-        guard!rawBody.isEmpty ||!rawTitle.isEmpty else { return nil}
+        guard !rawBody.isEmpty || !rawTitle.isEmpty else { return nil}
 
-        let combined = (!rawTitle.isEmpty &&!rawBody.hasPrefix(rawTitle))
+        let combined = (!rawTitle.isEmpty && !rawBody.hasPrefix(rawTitle))
         ? "\(rawTitle) \(rawBody)"
         : rawBody
         guard combined.count <= maxTextLength else { return nil}
@@ -147,13 +147,13 @@ enum ParcelParser {
 
         // 2. 拦截登录/安全/支付验证码短信
         let hasExplicitPickupLabel = contains(explicitPickupLabelPattern, in: combined)
-        if contains(otpNoisePattern, in: combined),!hasExplicitPickupLabel {
+        if contains(otpNoisePattern, in: combined), !hasExplicitPickupLabel {
             return nil
         }
 
         // 3. 拦截银行动账、消费账单与营销短信
         let hasExpressContext = contains(expressContextPattern, in: combined)
-        if contains(financialNoisePattern, in: combined),!hasExplicitPickupLabel {
+        if contains(financialNoisePattern, in: combined), !hasExplicitPickupLabel {
             return nil
         }
 
@@ -177,17 +177,17 @@ enum ParcelParser {
         let station = extractStation(sanitized: sanitized)
         let pickupCode = extractPickupCode(
             sanitized: sanitizedForPickup,
-            hasStation: station!= nil,
+            hasStation: station != nil,
             trackingNo: trackingNo
         )
 
         // 若无快递上下文、取件标签或驿站特征，直接判为非快递文本
-        guard hasExpressContext || hasExplicitPickupLabel || station!= nil else { return nil}
+        guard hasExpressContext || hasExplicitPickupLabel || station != nil else { return nil}
 
         let carrier = extractCarrier(sanitized: sanitized, trackingNo: trackingNo, station: station)
 
         // 最终有效性校验：必须至少提取到「取件码」或「完整运单号」之一
-        guard pickupCode!= nil || trackingNo!= nil else { return nil}
+        guard pickupCode != nil || trackingNo != nil else { return nil}
 
         let trackingTail: String?
         if let trackingNo {
@@ -197,7 +197,7 @@ enum ParcelParser {
         }
 
         // 仅有取件码时，需同时具备驿站、快递公司或明确取件语境之一
-        if pickupCode!= nil, trackingNo == nil, station == nil, carrier == nil,!hasExplicitPickupLabel {
+        if pickupCode != nil, trackingNo == nil, station == nil, carrier == nil, !hasExplicitPickupLabel {
             return nil
         }
 
@@ -211,7 +211,7 @@ enum ParcelParser {
             trackingTail: trackingTail,
             carrier: carrier,
             status: status,
-            latestTrace: rawBody.isEmpty? nil: rawBody
+            latestTrace : rawBody.isEmpty ? nil : rawBody
         )
     }
 
@@ -254,7 +254,7 @@ enum ParcelParser {
     }
 
     private static func isValidPickupCodeCandidate(_ code: String?, trackingNo: String?) -> Bool {
-        guard let code,!code.isEmpty else { return false}
+        guard let code, !code.isEmpty else { return false}
         guard code.contains(where: { $0.isNumber}) else { return false}
         if let trackingNo, code.caseInsensitiveCompare(trackingNo) == .orderedSame { return false}
         // 拦截 11 位手机号或超长纯数字串（快递柜纯数字取件码最长 8 位）
@@ -272,7 +272,7 @@ enum ParcelParser {
         for raw in allGroups(bracketStationPattern, in: sanitized) {
             if let cleaned = cleanStationCandidate(raw) { candidates.append(cleaned)}
         }
-        if!candidates.isEmpty {
+        if !candidates.isEmpty {
             // 优先选择信息量更丰富（带校区/楼栋前缀）的具体驿站名
             return candidates.max { scoreStationSpecificity($0) < scoreStationSpecificity($1)}
         }
@@ -295,7 +295,7 @@ enum ParcelParser {
     }
 
     private static func inferFallbackStation(combined: String, carrier: String?, pickupCode: String?) -> String? {
-        guard pickupCode!= nil else { return nil}
+        guard pickupCode != nil else { return nil}
         switch true {
         case combined.contains("菜鸟"): return "菜鸟驿站"
         case combined.contains("拼多多"): return "多多驿站"
@@ -323,7 +323,7 @@ enum ParcelParser {
                 cleaned = String(cleaned[verbRange.upperBound...])
             }
         }
-        return (2...24).contains(cleaned.count)? cleaned: nil
+        return (2...24).contains(cleaned.count) ? cleaned : nil
     }
 
     private static func scoreStationSpecificity(_ station: String) -> Int {
@@ -333,13 +333,13 @@ enum ParcelParser {
             "妈妈驿站", "圆通妈妈驿站", "多多买菜", "多多驿站", "拼多多驿站",
             "京东快递", "京东自提柜", "顺丰服务点", "驿站", "快递柜", "自提柜", "代收点",
         ]
-        return genericBrands.contains(station)? station.count: station.count + 20
+        return genericBrands.contains(station) ? station.count : station.count + 20
     }
 
     private static func extractTrackingTail(sanitized: String, pickupCode: String?) -> String? {
         for raw in allGroups(tailAfterLabelPattern, in: sanitized) {
             let candidate = raw.uppercased()
-            if pickupCode == nil || pickupCode!.caseInsensitiveCompare(candidate)!= .orderedSame {
+            if pickupCode == nil || pickupCode!.caseInsensitiveCompare(candidate) != .orderedSame {
                 return candidate
             }
         }
@@ -364,7 +364,7 @@ enum ParcelParser {
         if contains(#"已取件|已取出|已签收|签收成功"#, in: text), pickupCode == nil {
             return.pickedUp
         }
-        if pickupCode!= nil || contains(#"待取件|请及时取件|尽快取件|凭.*?取"#, in: text) {
+        if pickupCode != nil || contains(#"待取件|请及时取件|尽快取件|凭.*?取"#, in: text) {
             return.pendingPickup
         }
         return.inTransit
@@ -379,12 +379,12 @@ enum ParcelParser {
     // MARK: - NSRegularExpression 辅助
 
     private static func regex(_ pattern: String, caseInsensitive: Bool = false) -> NSRegularExpression? {
-        try? NSRegularExpression(pattern: pattern, options: caseInsensitive? [.caseInsensitive]: [])
+        try? NSRegularExpression(pattern : pattern, options : caseInsensitive ? [.caseInsensitive] : [])
     }
 
     private static func contains(_ pattern: String, in text: String) -> Bool {
         guard let regex = regex(pattern) else { return false}
-        return regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text))!= nil
+        return regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
     }
 
     private static func replacing(
