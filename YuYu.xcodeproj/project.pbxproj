@@ -1,0 +1,503 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000000000000000000002 /* BackgroundRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* BackgroundRefresh.swift */; };
+		B00000000000000000000004 /* Campus3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* Campus3DView.swift */; };
+		B00000000000000000000006 /* CampusMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000005 /* CampusMap.swift */; };
+		B00000000000000000000008 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000007 /* ContentView.swift */; };
+		B0000000000000000000000A /* CourseEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000009 /* CourseEditView.swift */; };
+		B0000000000000000000000C /* CourseNotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000B /* CourseNotes.swift */; };
+		B0000000000000000000000E /* CourseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000D /* CourseStore.swift */; };
+		B00000000000000000000010 /* GlassStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000F /* GlassStyle.swift */; };
+		B00000000000000000000012 /* GuideViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* GuideViews.swift */; };
+		B00000000000000000000014 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* KeychainStore.swift */; };
+		B00000000000000000000016 /* LaundryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000015 /* LaundryService.swift */; };
+		B00000000000000000000018 /* LaundryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000017 /* LaundryView.swift */; };
+		B0000000000000000000001A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000019 /* Models.swift */; };
+		B0000000000000000000001C /* NoticeCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001B /* NoticeCenterView.swift */; };
+		B0000000000000000000001E /* ParcelModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001D /* ParcelModels.swift */; };
+		B00000000000000000000020 /* ParcelParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001F /* ParcelParser.swift */; };
+		B00000000000000000000022 /* ParcelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000021 /* ParcelStore.swift */; };
+		B00000000000000000000024 /* ParcelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000023 /* ParcelView.swift */; };
+		B00000000000000000000026 /* PortalClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000025 /* PortalClient.swift */; };
+		B00000000000000000000028 /* PortalSyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000027 /* PortalSyncView.swift */; };
+		B0000000000000000000002A /* PortalWebImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000029 /* PortalWebImportView.swift */; };
+		B0000000000000000000002C /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000002B /* ProfileView.swift */; };
+		B0000000000000000000002E /* SchedulePresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000002D /* SchedulePresets.swift */; };
+		B00000000000000000000030 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000002F /* ServicesView.swift */; };
+		B00000000000000000000032 /* ShowerBLE.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000031 /* ShowerBLE.swift */; };
+		B00000000000000000000034 /* ShowerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000033 /* ShowerService.swift */; };
+		B00000000000000000000036 /* ShowerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000035 /* ShowerView.swift */; };
+		B00000000000000000000038 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000037 /* StatsView.swift */; };
+		B0000000000000000000003A /* ThemeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000039 /* ThemeSettings.swift */; };
+		B0000000000000000000003C /* TimetableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000003B /* TimetableView.swift */; };
+		B0000000000000000000003E /* WaterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000003D /* WaterService.swift */; };
+		B00000000000000000000040 /* WaterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000003F /* WaterView.swift */; };
+		B00000000000000000000042 /* WebPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000041 /* WebPageView.swift */; };
+		B00000000000000000000044 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000043 /* WidgetData.swift */; };
+		B00000000000000000000046 /* XuexitongClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000045 /* XuexitongClient.swift */; };
+		B00000000000000000000048 /* YuYuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000047 /* YuYuApp.swift */; };
+		B0000000000000000000004A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000049 /* Assets.xcassets */; };
+		B0000000000000000000004C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000004B /* LaunchScreen.storyboard */; };
+		B0000000000000000000004E /* xinyu_campus.geojson in Resources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000004D /* xinyu_campus.geojson */; };
+		B00000000000000000000050 /* xyc_schedule.js in Resources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000004F /* xyc_schedule.js */; };
+		B00000000000000000000052 /* campus3d in Resources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000051 /* campus3d */; };
+		B00000000000000000000056 /* YuYuWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000055 /* YuYuWidget.swift */; };
+		343434343434343434343434 /* YuYuWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = CCCCCCCCCCCCCCCCCCCCCCCC /* YuYuWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		787878787878787878787878 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 222222222222222222222222 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BBBBBBBBBBBBBBBBBBBBBBBB;
+			remoteInfo = YuYuWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		121212121212121212121212 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				343434343434343434343434 /* YuYuWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B00000000000000000000001 /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackgroundRefresh.swift"; sourceTree = "<group>"; };
+		B00000000000000000000003 /* Campus3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Campus3DView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000005 /* CampusMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CampusMap.swift"; sourceTree = "<group>"; };
+		B00000000000000000000007 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000009 /* CourseEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CourseEditView.swift"; sourceTree = "<group>"; };
+		B0000000000000000000000B /* CourseNotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CourseNotes.swift"; sourceTree = "<group>"; };
+		B0000000000000000000000D /* CourseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CourseStore.swift"; sourceTree = "<group>"; };
+		B0000000000000000000000F /* GlassStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GlassStyle.swift"; sourceTree = "<group>"; };
+		B00000000000000000000011 /* GuideViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuideViews.swift"; sourceTree = "<group>"; };
+		B00000000000000000000013 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeychainStore.swift"; sourceTree = "<group>"; };
+		B00000000000000000000015 /* LaundryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaundryService.swift"; sourceTree = "<group>"; };
+		B00000000000000000000017 /* LaundryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaundryView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000019 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		B0000000000000000000001B /* NoticeCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoticeCenterView.swift"; sourceTree = "<group>"; };
+		B0000000000000000000001D /* ParcelModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParcelModels.swift"; sourceTree = "<group>"; };
+		B0000000000000000000001F /* ParcelParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParcelParser.swift"; sourceTree = "<group>"; };
+		B00000000000000000000021 /* ParcelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParcelStore.swift"; sourceTree = "<group>"; };
+		B00000000000000000000023 /* ParcelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParcelView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000025 /* PortalClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PortalClient.swift"; sourceTree = "<group>"; };
+		B00000000000000000000027 /* PortalSyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PortalSyncView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000029 /* PortalWebImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PortalWebImportView.swift"; sourceTree = "<group>"; };
+		B0000000000000000000002B /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileView.swift"; sourceTree = "<group>"; };
+		B0000000000000000000002D /* SchedulePresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SchedulePresets.swift"; sourceTree = "<group>"; };
+		B0000000000000000000002F /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ServicesView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000031 /* ShowerBLE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShowerBLE.swift"; sourceTree = "<group>"; };
+		B00000000000000000000033 /* ShowerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShowerService.swift"; sourceTree = "<group>"; };
+		B00000000000000000000035 /* ShowerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShowerView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000037 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatsView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000039 /* ThemeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ThemeSettings.swift"; sourceTree = "<group>"; };
+		B0000000000000000000003B /* TimetableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TimetableView.swift"; sourceTree = "<group>"; };
+		B0000000000000000000003D /* WaterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WaterService.swift"; sourceTree = "<group>"; };
+		B0000000000000000000003F /* WaterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WaterView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000041 /* WebPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebPageView.swift"; sourceTree = "<group>"; };
+		B00000000000000000000043 /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WidgetData.swift"; sourceTree = "<group>"; };
+		B00000000000000000000045 /* XuexitongClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XuexitongClient.swift"; sourceTree = "<group>"; };
+		B00000000000000000000047 /* YuYuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "YuYuApp.swift"; sourceTree = "<group>"; };
+		B00000000000000000000049 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		B0000000000000000000004B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen.storyboard"; sourceTree = "<group>"; };
+		B0000000000000000000004D /* xinyu_campus.geojson */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "xinyu_campus.geojson"; sourceTree = "<group>"; };
+		B0000000000000000000004F /* xyc_schedule.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "xyc_schedule.js"; sourceTree = "<group>"; };
+		B00000000000000000000051 /* campus3d */ = {isa = PBXFileReference; lastKnownFileType = folder; path = campus3d; sourceTree = "<group>"; };
+		B00000000000000000000053 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		B00000000000000000000054 /* YuYu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "YuYu.entitlements"; sourceTree = "<group>"; };
+		B00000000000000000000055 /* YuYuWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YuYuWidget.swift; sourceTree = "<group>"; };
+		B00000000000000000000057 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		B00000000000000000000058 /* YuYuWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "YuYuWidget.entitlements"; sourceTree = "<group>"; };
+		666666666666666666666666 /* YuYu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YuYu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CCCCCCCCCCCCCCCCCCCCCCCC /* YuYuWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YuYuWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		888888888888888888888888 /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		EEEEEEEEEEEEEEEEEEEEEEEE /* Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		111111111111111111111111 = {
+			isa = PBXGroup;
+			children = (
+				444444444444444444444444 /* YuYu */,
+				AAAAAAAAAAAAAAAAAAAAAAAA /* YuYuWidget */,
+				333333333333333333333333 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		333333333333333333333333 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				666666666666666666666666 /* YuYu.app */,
+				CCCCCCCCCCCCCCCCCCCCCCCC /* YuYuWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		444444444444444444444444 /* YuYu */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000001 /* BackgroundRefresh.swift */,
+				B00000000000000000000003 /* Campus3DView.swift */,
+				B00000000000000000000005 /* CampusMap.swift */,
+				B00000000000000000000007 /* ContentView.swift */,
+				B00000000000000000000009 /* CourseEditView.swift */,
+				B0000000000000000000000B /* CourseNotes.swift */,
+				B0000000000000000000000D /* CourseStore.swift */,
+				B0000000000000000000000F /* GlassStyle.swift */,
+				B00000000000000000000011 /* GuideViews.swift */,
+				B00000000000000000000013 /* KeychainStore.swift */,
+				B00000000000000000000015 /* LaundryService.swift */,
+				B00000000000000000000017 /* LaundryView.swift */,
+				B00000000000000000000019 /* Models.swift */,
+				B0000000000000000000001B /* NoticeCenterView.swift */,
+				B0000000000000000000001D /* ParcelModels.swift */,
+				B0000000000000000000001F /* ParcelParser.swift */,
+				B00000000000000000000021 /* ParcelStore.swift */,
+				B00000000000000000000023 /* ParcelView.swift */,
+				B00000000000000000000025 /* PortalClient.swift */,
+				B00000000000000000000027 /* PortalSyncView.swift */,
+				B00000000000000000000029 /* PortalWebImportView.swift */,
+				B0000000000000000000002B /* ProfileView.swift */,
+				B0000000000000000000002D /* SchedulePresets.swift */,
+				B0000000000000000000002F /* ServicesView.swift */,
+				B00000000000000000000031 /* ShowerBLE.swift */,
+				B00000000000000000000033 /* ShowerService.swift */,
+				B00000000000000000000035 /* ShowerView.swift */,
+				B00000000000000000000037 /* StatsView.swift */,
+				B00000000000000000000039 /* ThemeSettings.swift */,
+				B0000000000000000000003B /* TimetableView.swift */,
+				B0000000000000000000003D /* WaterService.swift */,
+				B0000000000000000000003F /* WaterView.swift */,
+				B00000000000000000000041 /* WebPageView.swift */,
+				B00000000000000000000043 /* WidgetData.swift */,
+				B00000000000000000000045 /* XuexitongClient.swift */,
+				B00000000000000000000047 /* YuYuApp.swift */,
+				B00000000000000000000049 /* Assets.xcassets */,
+				B0000000000000000000004B /* LaunchScreen.storyboard */,
+				B0000000000000000000004D /* xinyu_campus.geojson */,
+				B0000000000000000000004F /* xyc_schedule.js */,
+				B00000000000000000000051 /* campus3d */,
+				B00000000000000000000053 /* Info.plist */,
+				B00000000000000000000054 /* YuYu.entitlements */,
+			);
+			path = YuYu;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAA /* YuYuWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000055 /* YuYuWidget.swift */,
+				B00000000000000000000057 /* Info.plist */,
+				B00000000000000000000058 /* YuYuWidget.entitlements */,
+			);
+			path = YuYuWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		555555555555555555555555 /* YuYu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 101010101010101010101010 /* Build configuration list for PBXNativeTarget "YuYu" */;
+			buildPhases = (
+				777777777777777777777777 /* Sources */,
+				888888888888888888888888 /* Frameworks */,
+				999999999999999999999999 /* Resources */,
+				121212121212121212121212 /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (
+				565656565656565656565656 /* PBXTargetDependency */,
+			);
+			name = YuYu;
+			productName = YuYu;
+			productReference = 666666666666666666666666 /* YuYu.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BBBBBBBBBBBBBBBBBBBBBBBB /* YuYuWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 202020202020202020202020 /* Build configuration list for PBXNativeTarget "YuYuWidget" */;
+			buildPhases = (
+				DDDDDDDDDDDDDDDDDDDDDDDD /* Sources */,
+				EEEEEEEEEEEEEEEEEEEEEEEE /* Frameworks */,
+				FFFFFFFFFFFFFFFFFFFFFFFF /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = YuYuWidget;
+			productName = YuYuWidget;
+			productReference = CCCCCCCCCCCCCCCCCCCCCCCC /* YuYuWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		222222222222222222222222 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					555555555555555555555555 = { CreatedOnToolsVersion = 26.0; };
+					BBBBBBBBBBBBBBBBBBBBBBBB = { CreatedOnToolsVersion = 26.0; };
+				};
+			};
+			buildConfigurationList = 303030303030303030303030 /* Build configuration list for PBXProject "YuYu" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = ( en, Base, "zh-Hans" );
+			mainGroup = 111111111111111111111111;
+			productRefGroup = 333333333333333333333333 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				555555555555555555555555 /* YuYu */,
+				BBBBBBBBBBBBBBBBBBBBBBBB /* YuYuWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		999999999999999999999999 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000000000000000000004A /* Assets.xcassets in Resources */,
+				B0000000000000000000004C /* LaunchScreen.storyboard in Resources */,
+				B0000000000000000000004E /* xinyu_campus.geojson in Resources */,
+				B00000000000000000000050 /* xyc_schedule.js in Resources */,
+				B00000000000000000000052 /* campus3d in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFFFFFFFFFFFFFFFFFFFFFFF /* Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		777777777777777777777777 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000002 /* BackgroundRefresh.swift in Sources */,
+				B00000000000000000000004 /* Campus3DView.swift in Sources */,
+				B00000000000000000000006 /* CampusMap.swift in Sources */,
+				B00000000000000000000008 /* ContentView.swift in Sources */,
+				B0000000000000000000000A /* CourseEditView.swift in Sources */,
+				B0000000000000000000000C /* CourseNotes.swift in Sources */,
+				B0000000000000000000000E /* CourseStore.swift in Sources */,
+				B00000000000000000000010 /* GlassStyle.swift in Sources */,
+				B00000000000000000000012 /* GuideViews.swift in Sources */,
+				B00000000000000000000014 /* KeychainStore.swift in Sources */,
+				B00000000000000000000016 /* LaundryService.swift in Sources */,
+				B00000000000000000000018 /* LaundryView.swift in Sources */,
+				B0000000000000000000001A /* Models.swift in Sources */,
+				B0000000000000000000001C /* NoticeCenterView.swift in Sources */,
+				B0000000000000000000001E /* ParcelModels.swift in Sources */,
+				B00000000000000000000020 /* ParcelParser.swift in Sources */,
+				B00000000000000000000022 /* ParcelStore.swift in Sources */,
+				B00000000000000000000024 /* ParcelView.swift in Sources */,
+				B00000000000000000000026 /* PortalClient.swift in Sources */,
+				B00000000000000000000028 /* PortalSyncView.swift in Sources */,
+				B0000000000000000000002A /* PortalWebImportView.swift in Sources */,
+				B0000000000000000000002C /* ProfileView.swift in Sources */,
+				B0000000000000000000002E /* SchedulePresets.swift in Sources */,
+				B00000000000000000000030 /* ServicesView.swift in Sources */,
+				B00000000000000000000032 /* ShowerBLE.swift in Sources */,
+				B00000000000000000000034 /* ShowerService.swift in Sources */,
+				B00000000000000000000036 /* ShowerView.swift in Sources */,
+				B00000000000000000000038 /* StatsView.swift in Sources */,
+				B0000000000000000000003A /* ThemeSettings.swift in Sources */,
+				B0000000000000000000003C /* TimetableView.swift in Sources */,
+				B0000000000000000000003E /* WaterService.swift in Sources */,
+				B00000000000000000000040 /* WaterView.swift in Sources */,
+				B00000000000000000000042 /* WebPageView.swift in Sources */,
+				B00000000000000000000044 /* WidgetData.swift in Sources */,
+				B00000000000000000000046 /* XuexitongClient.swift in Sources */,
+				B00000000000000000000048 /* YuYuApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDDDDDDDDDDDDDDDDDDDDDDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000056 /* YuYuWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		565656565656565656565656 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BBBBBBBBBBBBBBBBBBBBBBBB /* YuYuWidget */;
+			targetProxy = 787878787878787878787878 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		404040404040404040404040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		505050505050505050505050 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		606060606060606060606060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = YuYu/YuYu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = YuYu/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rayadas.yuyu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		707070707070707070707070 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = YuYu/YuYu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = YuYu/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rayadas.yuyu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		808080808080808080808080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = YuYuWidget/YuYuWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = YuYuWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rayadas.yuyu.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		909090909090909090909090 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = YuYuWidget/YuYuWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = YuYuWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rayadas.yuyu.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		303030303030303030303030 /* Build configuration list for PBXProject "YuYu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( 404040404040404040404040 /* Debug */, 505050505050505050505050 /* Release */ );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		101010101010101010101010 /* Build configuration list for PBXNativeTarget "YuYu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( 606060606060606060606060 /* Debug */, 707070707070707070707070 /* Release */ );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		202020202020202020202020 /* Build configuration list for PBXNativeTarget "YuYuWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = ( 808080808080808080808080 /* Debug */, 909090909090909090909090 /* Release */ );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 222222222222222222222222 /* Project object */;
+}
