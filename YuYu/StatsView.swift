@@ -1480,8 +1480,7 @@ struct CourseMetaEditorView: View {
             }
             .onAppear {
                 drafts = Dictionary(uniqueKeysWithValues: courseNames.map { name in
-                    (name, metaStore.meta(for: name)
-                        ?? CourseMeta(type: CourseType.infer(name: name)))
+                    (name, metaStore.meta(for: name) ?? CourseMeta(type: CourseType.infer(name: name)))
                 })
             }
         }
