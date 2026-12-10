@@ -277,7 +277,7 @@ enum ShowerKlcxkjCrypto {
     }
 
     /// 去填充 + 转文本（对齐 native 语义）：末字节 last 在 1...n 时校验 PKCS#7，
-    /// 不满足返回空串；last==0 或 >n 视为无填充；最后按 C 字符串截断到第一个 0x00。
+    /// 不满足返回空串；last == 0 或 >n 视为无填充；最后按 C 字符串截断到第一个 0x00。
     private static func stripPaddingToText(_ decrypted: Data) -> String {
         let count = decrypted.count
         guard count > 0 else { return "" }
@@ -471,8 +471,7 @@ final class ShowerBLEController: NSObject, ObservableObject {
         ready = false
         sawNoService = false
 
-        var target = central.retrievePeripherals(withIdentifiers: [peripheralId]).first
-            ?? discoveredPeripherals[peripheralId]
+        var target = central.retrievePeripherals(withIdentifiers: [peripheralId]).first ?? discoveredPeripherals[peripheralId]
         if target == nil {
             // 系统缓存里没有时扫描寻找同一 UUID。
             target = await scanForPeripheral(id: peripheralId, timeout: timeout)
