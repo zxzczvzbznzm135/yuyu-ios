@@ -112,8 +112,8 @@ struct ParcelRecord: Identifiable, Codable, Equatable {
 
     /// 列表展示标题：商品名/备注优先，否则驿站名，再否则承运商 + 尾号。
     var displayTitle: String {
-        if let title,!title.isEmpty { return title}
-        if let station,!station.isEmpty { return station}
+        if let title, !title.isEmpty { return title}
+        if let station, !station.isEmpty { return station}
         if let carrier, let trackingTail { return "\(carrier) · 尾号\(trackingTail)"}
         if let carrier { return carrier}
         if let trackingTail { return "包裹 · 尾号\(trackingTail)"}
@@ -235,7 +235,7 @@ struct IdentityCodePrefs: Codable, Equatable {
 
     func visiblePlatforms() -> [IdentityPlatform] {
         let visible = orderedPlatforms().filter {!hiddenIds.contains($0.id)}
-        return visible.isEmpty? [.pdd]: visible
+        return visible.isEmpty ? [.pdd] : visible
     }
 }
 
@@ -252,7 +252,7 @@ enum ParcelNormalizer {
 
     /// 标准化运单号：去空白、转大写、剥离京东子母件分包后缀（如 -1-1）；空/过短返回 nil。
     static func normalizeTrackingNo(_ raw: String?) -> String? {
-        guard let raw,!raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
+        guard let raw, !raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         var cleaned = removingWhitespace(raw).uppercased()
         cleaned = cleaned.trimmingCharacters(in: CharacterSet(charactersIn: "-:：#,，.。"))
         let range = NSRange(cleaned.startIndex..., in: cleaned)
@@ -269,7 +269,7 @@ enum ParcelNormalizer {
         if let normNo = normalizeTrackingNo(trackingNo), normNo.count >= 4 {
             return String(normNo.suffix(4))
         }
-        guard let explicitTail,!explicitTail.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
+        guard let explicitTail, !explicitTail.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         let cleanedTail = removingWhitespace(explicitTail).uppercased()
         let tail = String(cleanedTail.suffix(4))
         guard tail.count == 4, tail.allSatisfy({ $0.isLetter || $0.isNumber}) else { return nil}
@@ -278,27 +278,27 @@ enum ParcelNormalizer {
 
     /// 标准化取件码：去空格、统一大写、统一连字符。
     static func normalizePickupCode(_ raw: String?) -> String? {
-        guard let raw,!raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
+        guard let raw, !raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         let cleaned = removingWhitespace(raw)
         .replacingOccurrences(of: "—", with: "-")
         .replacingOccurrences(of: "－", with: "-")
         .replacingOccurrences(of: "~", with: "-")
         .uppercased()
-        return cleaned.isEmpty? nil: cleaned
+        return cleaned.isEmpty ? nil : cleaned
     }
 
     /// 标准化驿站名：去空白、统一括号、应用别名映射、统一品牌后缀写法，
     /// 但保留校区/楼栋前缀（「南区菜鸟驿站」与「北区菜鸟驿站」不混同）。
     static func normalizeStation(_ raw: String?, aliases: [String: String] = [:]) -> String? {
-        guard let raw,!raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
+        guard let raw, !raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         let fullwidthParens: [Character: Character] = ["（": "(", "）": ")", "【": "[", "】": "]"]
         var compact = ""
-        for ch in raw where!ch.isWhitespace {
+        for ch in raw where !ch.isWhitespace {
             compact.append(fullwidthParens[ch] ?? ch)
         }
         compact = compact.trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
-        guard!compact.isEmpty else { return nil}
-        if let mapped = aliases[compact],!mapped.trimmingCharacters(in:.whitespaces).isEmpty {
+        guard !compact.isEmpty else { return nil}
+        if let mapped = aliases[compact], !mapped.trimmingCharacters(in:.whitespaces).isEmpty {
             return canonicalizeStationBrand(removingWhitespace(mapped))
         }
         return canonicalizeStationBrand(compact)
@@ -318,7 +318,7 @@ enum ParcelNormalizer {
         for rule in rules {
             guard let regex = try? NSRegularExpression(pattern: rule.pattern) else { continue}
             let range = NSRange(name.startIndex..., in: name)
-            if regex.firstMatch(in: name, range: range)!= nil {
+            if regex.firstMatch(in: name, range: range) != nil {
                 return regex.stringByReplacingMatches(in: name, range: range, withTemplate: rule.replacement)
             }
         }
@@ -329,7 +329,7 @@ enum ParcelNormalizer {
     static func normalizeImageURL(_ raw: String?) -> String? {
         guard let raw else { return nil}
         let trimmed = raw.trimmingCharacters(in:.whitespaces)
-        guard!trimmed.isEmpty else { return nil}
+        guard !trimmed.isEmpty else { return nil}
         let lower = trimmed.lowercased()
         let resolved: String
         if lower.hasPrefix("https://") {
@@ -352,7 +352,7 @@ enum ParcelNormalizer {
 
     /// 标准化快递公司名称，便于跨源比对。
     static func normalizeCarrier(_ raw: String?) -> String? {
-        guard let raw,!raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
+        guard let raw, !raw.trimmingCharacters(in:.whitespaces).isEmpty else { return nil}
         let text = removingWhitespace(raw)
         return ParcelCarrierRegistry.normalizeName(text) ?? text
     }
@@ -408,7 +408,7 @@ enum ParcelCarrierRegistry {
         specs.first { spec in
             spec.effectiveTextKeywords.contains { sanitized.contains($0)}
             || spec.textIgnoreCaseKeywords.contains {
-                sanitized.range(of: $0, options:.caseInsensitive)!= nil
+                sanitized.range(of: $0, options:.caseInsensitive) != nil
             }
         }?.canonicalName
     }
