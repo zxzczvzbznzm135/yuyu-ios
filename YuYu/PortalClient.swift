@@ -582,8 +582,7 @@ final class PortalClient {
     /// 解析正方首页用户卡片（index_cxYhxxIndex.html）中的「学院 班级」文本。
     static func parseDepartmentFromUserCard(_ html: String, className: String = "") -> String? {
         let rawGroup = firstMatch(#"class\s*=\s*["'][^"']*media-body[^"']*["'][^>]*>[\s\S]{0,600}?<p\b[^>]*>([\s\S]*?)</p>"#,
-                                  in: html, options: [.caseInsensitive])?.group(1)
-            ?? firstMatch(#"<p\b[^>]*class\s*=\s*["'][^"']*fs1[^"']*["'][^>]*>([\s\S]*?)</p>"#,
+                                  in: html, options: [.caseInsensitive])?.group(1) ?? firstMatch(#"<p\b[^>]*class\s*=\s*["'][^"']*fs1[^"']*["'][^>]*>([\s\S]*?)</p>"#,
                           in: html, options: [.caseInsensitive])?.group(1)
         guard let rawGroup else { return nil }
         let raw = cleanHTMLText(rawGroup)
